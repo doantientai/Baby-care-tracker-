@@ -311,7 +311,7 @@
 
 <script>
 "use strict";
-const APP_VERSION = '2026-06-29.47';   // bumped on each deploy to trigger the update banner
+const APP_VERSION = '2026-06-29.48';   // bumped on each deploy to trigger the update banner
 // Pay-what-you-want link (e.g. Ko-fi). Empty = the support prompt and Settings card stay hidden.
 const SUPPORT_URL = 'https://ko-fi.com/taidoan';
 // Public website shared by "Share the app with a friend" (never the sync link).
@@ -592,7 +592,7 @@ const EN = {
   syncSending_one:'Sending 1 entry…', syncSending_other:'Sending {n} entries…',
   syncPending_one:'1 entry not sent yet', syncPending_other:'{n} entries not sent yet',
   syncOffline_one:'Offline — 1 entry will be sent when you’re back online', syncOffline_other:'Offline — {n} entries will be sent when you’re back online',
-  ageShort_d:'{n}d', ageShort_w:'{n}w', setVitD:'Vitamin D at {time}', sinceM:'{m} min', sinceH:'{h}h {m}', diaperLogged:'🧷 Diaper logged: {kind}',
+  ageShort_d:'{n}d', ageShort_w:'{n}w', setVitD:'Vitamin D at {time}', nutsAdvice:'Nuts: powder only. No small, hard, round foods (like peanuts) before age 5 — choking risk.', allergenAdvice:'Santé publique France: babies can taste every food family from 4–6 months, including those that can cause allergies (egg, peanut, nut powders, gluten) — the earlier they taste them, the better they develop tolerance. Ask your doctor first if there are allergies in the family.', newFood:'New: {food}, first tasted {when}. Give new foods on their own at first.', foodsCount_other:'{n} foods tasted', foodsCount_one:'{n} food tasted', sinceM:'{m} min', sinceH:'{h}h {m}', diaperLogged:'🧷 Diaper logged: {kind}',
   occ_weight:'🎉 {name} is back to birth weight!',
   occ_month:'🎂 {name} is 1 month old! Well done on this first month.',
   occ_days100:'💯 100 days with {name}!',
@@ -621,7 +621,7 @@ const FR = {
   syncSending_one:'Envoi d’1 entrée…', syncSending_other:'Envoi de {n} entrées…',
   syncPending_one:'1 entrée pas encore envoyée', syncPending_other:'{n} entrées pas encore envoyées',
   syncOffline_one:'Hors ligne — 1 entrée sera envoyée au retour du réseau', syncOffline_other:'Hors ligne — {n} entrées seront envoyées au retour du réseau',
-  ageShort_d:'{n} j', ageShort_w:'{n} sem.', setVitD:'Vitamine D à {time}', sinceM:'{m} min', sinceH:'{h} h {m}', diaperLogged:'🧷 Couche notée : {kind}',
+  ageShort_d:'{n} j', ageShort_w:'{n} sem.', setVitD:'Vitamine D à {time}', nutsAdvice:'Fruits à coque : exclusivement en poudre. Pas d’aliments petits, durs et ronds (type cacahuète) avant 5 ans : risque d’étouffement.', allergenAdvice:'Santé publique France : bébé peut goûter toutes les familles d’aliments entre 4 et 6 mois, y compris celles qui peuvent provoquer une allergie (œufs, arachides, poudre d’amandes ou de noisettes, gluten) : plus il les goûte tôt, plus il développe sa tolérance. Demandez l’avis de votre médecin s’il y a des allergies dans la famille.', newFood:'Nouveau : {food}, goûté pour la première fois {when}. Donnez d’abord chaque nouvel aliment seul.', foodsCount_other:'{n} aliments goûtés', foodsCount_one:'{n} aliment goûté', sinceM:'{m} min', sinceH:'{h} h {m}', diaperLogged:'🧷 Couche notée : {kind}',
   occ_weight:'🎉 {name} a retrouvé son poids de naissance !',
   occ_month:'🎂 {name} a 1 mois ! Bravo pour ce premier mois.',
   occ_days100:'💯 100 jours avec {name} !',
@@ -711,6 +711,68 @@ const FR = {
   'Sheet synced':'Sheet synchronisé','sync error':'erreur de synchro',
   'Getting the latest entries…':'Récupération des dernières entrées…',
   'Up to date':'À jour','Offline':'Hors ligne',
+  'Solid food':'Repas solide',
+  'Foods':'Aliments',
+  'Type a food…':'Tapez un aliment…',
+  'new':'nouveau',
+  'Just a taste':'Juste goûté',
+  'A few spoons':'Quelques cuillères',
+  'Half a portion':'Une demi-portion',
+  'A full portion':'Une portion entière',
+  'Smooth':'Lisse',
+  'Mashed':'Écrasé',
+  'Soft pieces':'Petits morceaux fondants',
+  'Reaction':'Réaction',
+  'Liked':'Aimé',
+  'So-so':'Bof',
+  'Refused':'Refusé',
+  'Unusual reaction?':'Réaction inhabituelle ?',
+  'Yes':'Oui',
+  'No':'Non',
+  'unusual reaction':'réaction inhabituelle',
+  'Redness / rash':'Rougeurs, boutons',
+  'Vomiting':'Vomissements',
+  'Diarrhoea':'Diarrhée',
+  'Swelling of face or lips':'Gonflement du visage ou des lèvres',
+  'Difficulty breathing':'Difficulté à respirer',
+  'Call the emergency services now (15 or 112).':'Appelez les secours immédiatement (15 ou 112).',
+  'Stop this food and talk to your doctor before offering it again.':'Arrêtez cet aliment et parlez-en à votre médecin avant de le redonner.',
+  'Add at least one food.':'Ajoutez au moins un aliment.',
+  'Starting solids':'Diversification',
+  'All foods':'Tous les aliments',
+  'Last meal':'Dernier repas',
+  'Ready to start? Log the first spoonful.':'Prêts à commencer ? Notez la première cuillère.',
+  'Log a meal':'Noter un repas',
+  'Foods tasted':'Aliments découverts',
+  'No foods yet':'Pas encore d’aliment',
+  'Tap a food to log it.':'Touchez un aliment pour le noter.',
+  'Allergens':'Allergènes',
+  'Not yet':'Pas encore',
+  'Good to know':'Bon à savoir',
+  'Sources':'Sources',
+  'honey':'miel',
+  'General information, not medical advice.':'Informations générales, pas un avis médical.',
+  'Vegetables':'Légumes',
+  'Fruits':'Fruits',
+  'Starches':'Féculents',
+  'Meat, fish & eggs':'Viande, poisson, œufs',
+  'Dairy':'Produits laitiers',
+  'Other':'Autres',
+  'Egg':'Œuf',
+  'Peanut':'Arachide',
+  'Tree nuts':'Fruits à coque',
+  'Gluten (wheat)':'Gluten (blé)',
+  'Milk':'Lait',
+  'Fish':'Poisson',
+  'Sesame':'Sésame',
+  'One new food at a time, on its own, to discover its taste.':'Un nouvel aliment à la fois, seul, pour découvrir son goût.',
+  'Refused? Try again a few days later — it can take up to 10 tries.':'Refusé ? Réessayez quelques jours plus tard : il faut parfois jusqu’à 10 essais.',
+  'Smooth purées at first.':'Au début, des purées bien lisses.',
+  'No added salt or sugar.':'Ni sel ni sucre ajoutés.',
+  'No honey before 1 year (risk of infant botulism).':'Pas de miel avant 1 an (risque de botulisme infantile).',
+  'No raw milk or raw-milk cheese.':'Pas de lait cru ni de fromages au lait cru.',
+  'Meat, fish and eggs always well cooked.':'Viande, poisson et œufs toujours bien cuits.',
+  'Plant drinks (almond, oat…) don’t replace milk before 1 year; no soy products before 3.':'Les boissons végétales (amande, avoine…) ne remplacent pas le lait avant 1 an ; pas de produits à base de soja avant 3 ans.',
   'No feed yet':'Pas encore de repas',
   'Start on the left':'Commencer à gauche',
   'Start on the right':'Commencer à droite',
@@ -804,7 +866,7 @@ const VI = {
   syncSending_one:'Đang gửi 1 mục…', syncSending_other:'Đang gửi {n} mục…',
   syncPending_one:'1 mục chưa được gửi', syncPending_other:'{n} mục chưa được gửi',
   syncOffline_one:'Mất kết nối — 1 mục sẽ được gửi khi có mạng lại', syncOffline_other:'Mất kết nối — {n} mục sẽ được gửi khi có mạng lại',
-  ageShort_d:'{n} ngày', ageShort_w:'{n} tuần', setVitD:'Vitamin D lúc {time}', sinceM:'{m} phút', sinceH:'{h} giờ {m}', diaperLogged:'🧷 Đã ghi tã: {kind}',
+  ageShort_d:'{n} ngày', ageShort_w:'{n} tuần', setVitD:'Vitamin D lúc {time}', nutsAdvice:'Các loại hạt: chỉ dùng dạng bột. Không cho trẻ dưới 5 tuổi ăn đồ nhỏ, cứng, tròn (như hạt đậu phộng): nguy cơ hóc.', allergenAdvice:'Santé publique France: bé có thể nếm mọi nhóm thực phẩm từ 4–6 tháng, kể cả những món có thể gây dị ứng (trứng, đậu phộng, bột hạt, gluten): nếm càng sớm, bé càng dễ dung nạp. Hãy hỏi bác sĩ trước nếu gia đình có người bị dị ứng.', newFood:'Món mới: {food}, nếm lần đầu {when}. Lúc đầu nên cho riêng từng món mới.', foodsCount_other:'{n} món đã nếm', foodsCount_one:'{n} món đã nếm', sinceM:'{m} phút', sinceH:'{h} giờ {m}', diaperLogged:'🧷 Đã ghi tã: {kind}',
   occ_weight:'🎉 {name} đã lấy lại cân nặng lúc sinh!',
   occ_month:'🎂 Chúc mừng đầy tháng {name}! Bạn đã làm rất tốt.',
   occ_days100:'💯 100 ngày bên {name}!',
@@ -894,6 +956,68 @@ const VI = {
   'Sheet synced':'Đã đồng bộ Sheet','sync error':'lỗi đồng bộ',
   'Getting the latest entries…':'Đang tải các mục mới nhất…',
   'Up to date':'Đã cập nhật','Offline':'Mất kết nối',
+  'Solid food':'Ăn dặm',
+  'Foods':'Món ăn',
+  'Type a food…':'Nhập món ăn…',
+  'new':'mới',
+  'Just a taste':'Nếm thử',
+  'A few spoons':'Vài thìa',
+  'Half a portion':'Nửa phần',
+  'A full portion':'Cả phần',
+  'Smooth':'Mịn',
+  'Mashed':'Nghiền',
+  'Soft pieces':'Miếng mềm nhỏ',
+  'Reaction':'Phản ứng',
+  'Liked':'Thích',
+  'So-so':'Bình thường',
+  'Refused':'Không ăn',
+  'Unusual reaction?':'Phản ứng bất thường?',
+  'Yes':'Có',
+  'No':'Không',
+  'unusual reaction':'phản ứng bất thường',
+  'Redness / rash':'Mẩn đỏ',
+  'Vomiting':'Nôn',
+  'Diarrhoea':'Tiêu chảy',
+  'Swelling of face or lips':'Sưng mặt hoặc môi',
+  'Difficulty breathing':'Khó thở',
+  'Call the emergency services now (15 or 112).':'Gọi cấp cứu ngay (tại Pháp: 15 hoặc 112).',
+  'Stop this food and talk to your doctor before offering it again.':'Ngừng món này và hỏi bác sĩ trước khi cho bé ăn lại.',
+  'Add at least one food.':'Hãy thêm ít nhất một món.',
+  'Starting solids':'Ăn dặm',
+  'All foods':'Tất cả món',
+  'Last meal':'Bữa gần nhất',
+  'Ready to start? Log the first spoonful.':'Sẵn sàng chưa? Ghi lại thìa đầu tiên.',
+  'Log a meal':'Ghi bữa ăn',
+  'Foods tasted':'Món đã nếm',
+  'No foods yet':'Chưa có món nào',
+  'Tap a food to log it.':'Chạm vào món để ghi.',
+  'Allergens':'Chất gây dị ứng',
+  'Not yet':'Chưa',
+  'Good to know':'Cần biết',
+  'Sources':'Nguồn',
+  'honey':'mật ong',
+  'General information, not medical advice.':'Thông tin chung, không phải lời khuyên y tế.',
+  'Vegetables':'Rau củ',
+  'Fruits':'Trái cây',
+  'Starches':'Tinh bột',
+  'Meat, fish & eggs':'Thịt, cá, trứng',
+  'Dairy':'Sữa và chế phẩm',
+  'Other':'Khác',
+  'Egg':'Trứng',
+  'Peanut':'Đậu phộng',
+  'Tree nuts':'Các loại hạt',
+  'Gluten (wheat)':'Gluten (lúa mì)',
+  'Milk':'Sữa',
+  'Fish':'Cá',
+  'Sesame':'Mè',
+  'One new food at a time, on its own, to discover its taste.':'Mỗi lần một món mới, cho riêng, để bé làm quen vị.',
+  'Refused? Try again a few days later — it can take up to 10 tries.':'Bé không ăn? Thử lại vài ngày sau: đôi khi cần tới 10 lần.',
+  'Smooth purées at first.':'Lúc đầu, cho ăn bột/xay thật mịn.',
+  'No added salt or sugar.':'Không thêm muối hay đường.',
+  'No honey before 1 year (risk of infant botulism).':'Không cho ăn mật ong trước 1 tuổi (nguy cơ ngộ độc botulinum ở trẻ nhỏ).',
+  'No raw milk or raw-milk cheese.':'Không dùng sữa tươi chưa tiệt trùng hay phô mai từ sữa tươi.',
+  'Meat, fish and eggs always well cooked.':'Thịt, cá và trứng luôn nấu chín kỹ.',
+  'Plant drinks (almond, oat…) don’t replace milk before 1 year; no soy products before 3.':'Sữa hạt (hạnh nhân, yến mạch…) không thay thế sữa trước 1 tuổi; không dùng sản phẩm từ đậu nành trước 3 tuổi.',
   'No feed yet':'Chưa có cữ ăn nào',
   'Start on the left':'Bắt đầu bên trái',
   'Start on the right':'Bắt đầu bên phải',
@@ -1002,6 +1126,8 @@ const VAL = {
 function tv(v){ return t(VAL[v]||v); }
 // Per-log-type help shown via the (i) button in each log sheet.
 const INFO = {
+  solid:{en:"Log what baby tasted, how much, the texture and the reaction. Santé publique France advises giving each new food on its own at first so baby discovers its taste. Swelling of the face or lips, or difficulty breathing: call emergency services at once.",
+    fr:"Notez ce que bébé a goûté, la quantité, la texture et sa réaction. Santé publique France conseille de donner chaque nouvel aliment séparément au début, pour qu’il découvre son goût. Gonflement du visage ou des lèvres, ou difficulté à respirer : appelez le 15 immédiatement."},
   diaper:{en:"Log pee, poop or both. About 6+ wet diapers a day (after day 5) means baby is feeding enough. Stool colour matters: white/clay, red, or (after the first days) black should prompt a call to your doctor.",
     fr:"Notez pipi, caca ou les deux. Environ 6+ couches mouillées par jour (après le 5e jour) indique que bébé boit assez. La couleur des selles compte : blanche/mastic, rouge, ou (après les premiers jours) noire → appelez le médecin."},
   breastfeed:{en:"Use the two-sided timer: start a breast, tap Switch, then Stop. The app records time on each breast and suggests which side to start on next (alternate to balance supply). You can also note the position.",
@@ -1024,6 +1150,7 @@ const INFO = {
     fr:"Notez tout le reste — un évènement libre avec votre propre note."},
 };
 const INFO_VI = {
+  solid:'Ghi món bé đã nếm, lượng, độ mịn và phản ứng. Theo Santé publique France: mỗi món mới cho riêng để bé làm quen vị. Nếu sưng mặt/môi hoặc khó thở: gọi cấp cứu ngay.',
   diaper:'Ghi tè, ị hoặc cả hai. Khoảng 6+ tã ướt mỗi ngày (sau ngày thứ 5) cho thấy bé bú đủ. Màu phân quan trọng: trắng/bạc màu, đỏ, hoặc (sau vài ngày đầu) đen thì nên gọi bác sĩ.',
   breastfeed:'Dùng đồng hồ hai bên: bắt đầu một bên, chạm Đổi bên, rồi Dừng. Ứng dụng ghi thời gian từng bên và gợi ý bên bắt đầu lần sau (đổi bên để cân bằng sữa). Bạn cũng có thể ghi tư thế.',
   bottle:'Ghi sữa công thức, sữa mẹ vắt hoặc hỗn hợp, và thể tích tính bằng ml. Cho bú theo nhu cầu — để bé quyết định nhịp.',
@@ -1144,6 +1271,7 @@ const META = {
   pump:{label:'Pump',emoji:'🥛',color:'#14b8a6'},
   medication:{label:'Medication',emoji:'💊',color:'#10b981'},
   growth:{label:'Growth',emoji:'📏',color:'#0ea5e9'},
+  solid:{label:'Solid food',emoji:'🥄',color:'#f97316'},
   note:{label:'Note',emoji:'📝',color:'#64748b'},
 };
 const POSITIONS = [
@@ -1163,11 +1291,70 @@ function summarize(e){
     case 'cry': return tv(d.intensity||'')+(d.durationSec?' · '+fmtDur(d.durationSec):'');
     case 'pump': return (d.volumeMl||0)+' ml · '+tl(VAL[d.side]||d.side||'');
     case 'medication': return (d.name||'')+(d.dose?' · '+d.dose:'');
+    case 'solid': return solidSummary(d);
     case 'growth':{ const p=[]; if(d.weightKg!=null)p.push(d.weightKg+' kg'); if(d.heightCm!=null)p.push(d.heightCm+' cm'); if(d.headCircumferenceCm!=null)p.push(t('head')+' '+d.headCircumferenceCm+' cm'); return p.join(' · ')||t('measurement'); }
     default: return e.note||'';
   }
 }
+/* ------------------------------------------------------- solid food (diversification) -- */
+// Common first foods: [key, group, allergen, English, French, Vietnamese]. Anything else
+// typed by the parents is stored as-is.
+const FOODS = [
+  ['carrot','veg','', 'Carrot','Carotte','Cà rốt'],['zucchini','veg','', 'Zucchini','Courgette','Bí ngòi'],
+  ['greenbeans','veg','', 'Green beans','Haricots verts','Đậu que'],['pumpkin','veg','', 'Pumpkin','Potiron','Bí đỏ'],
+  ['sweetpotato','veg','', 'Sweet potato','Patate douce','Khoai lang'],['broccoli','veg','', 'Broccoli','Brocoli','Bông cải xanh'],
+  ['spinach','veg','', 'Spinach','Épinards','Rau chân vịt'],['peas','veg','', 'Peas','Petits pois','Đậu Hà Lan'],
+  ['leek','veg','', 'Leek','Poireau','Tỏi tây'],['parsnip','veg','', 'Parsnip','Panais','Củ cải vàng'],
+  ['beetroot','veg','', 'Beetroot','Betterave','Củ dền'],['cauliflower','veg','', 'Cauliflower','Chou-fleur','Súp lơ trắng'],
+  ['apple','fruit','', 'Apple','Pomme','Táo'],['pear','fruit','', 'Pear','Poire','Lê'],['banana','fruit','', 'Banana','Banane','Chuối'],
+  ['peach','fruit','', 'Peach','Pêche','Đào'],['apricot','fruit','', 'Apricot','Abricot','Mơ'],['mango','fruit','', 'Mango','Mangue','Xoài'],
+  ['avocado','fruit','', 'Avocado','Avocat','Bơ'],['plum','fruit','', 'Plum','Prune','Mận'],
+  ['potato','starch','', 'Potato','Pomme de terre','Khoai tây'],['rice','starch','', 'Rice','Riz','Gạo'],
+  ['semolina','starch','gluten', 'Semolina (wheat)','Semoule (blé)','Bột báng (lúa mì)'],['pasta','starch','gluten', 'Pasta','Pâtes','Mì ống'],
+  ['bread','starch','gluten', 'Bread','Pain','Bánh mì'],['oats','starch','gluten', 'Oats','Flocons d’avoine','Yến mạch'],
+  ['chicken','protein','', 'Chicken','Poulet','Thịt gà'],['beef','protein','', 'Beef','Bœuf','Thịt bò'],
+  ['whitefish','protein','fish', 'White fish','Poisson blanc','Cá thịt trắng'],['salmon','protein','fish', 'Salmon','Saumon','Cá hồi'],
+  ['egg','protein','egg', 'Egg (well cooked)','Œuf (bien cuit)','Trứng (chín kỹ)'],['lentils','protein','', 'Lentils','Lentilles','Đậu lăng'],
+  ['yogurt','dairy','milk', 'Plain yogurt','Yaourt nature','Sữa chua không đường'],['fromageblanc','dairy','milk', 'Fromage blanc','Fromage blanc','Phô mai tươi'],
+  ['cheese','dairy','milk', 'Grated cheese','Fromage râpé','Phô mai bào'],
+  ['peanut','allergen','peanut', 'Peanut (powder)','Arachide (en poudre)','Đậu phộng (dạng bột)'],
+  ['almond','allergen','nuts', 'Almond powder','Amande en poudre','Bột hạnh nhân'],['hazelnut','allergen','nuts', 'Hazelnut powder','Noisette en poudre','Bột hạt phỉ'],
+  ['walnut','allergen','nuts', 'Walnut powder','Noix en poudre','Bột óc chó'],['sesame','allergen','sesame', 'Sesame paste','Purée de sésame','Mè nghiền'],
+];
+const FOOD_BY_KEY = {}; FOODS.forEach(f=>{ FOOD_BY_KEY[f[0]]=f; });
+const FOOD_GROUPS = [['veg','Vegetables'],['fruit','Fruits'],['starch','Starches'],['protein','Meat, fish & eggs'],['dairy','Dairy'],['allergen','Allergens'],['other','Other']];
+const ALLERGENS = [['egg','Egg'],['peanut','Peanut'],['nuts','Tree nuts'],['gluten','Gluten (wheat)'],['milk','Milk'],['fish','Fish'],['sesame','Sesame']];
+function foodLabel(k){ const f=FOOD_BY_KEY[k]; if(!f) return k; return settings.lang==='fr'?f[4]:settings.lang==='vi'?f[5]:f[3]; }
+function foodNorm(x){ return String(x||'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim(); }
+// Typed text → catalog key when it matches a name in any language (with or without its brackets).
+function foodKey(text){
+  const n=foodNorm(text); if(!n) return '';
+  for(const f of FOODS){ for(const nm of [f[3],f[4],f[5],f[0]]){ const a=foodNorm(nm); if(a===n || a.replace(/\s*\(.*\)\s*/,'')===n) return f[0]; } }
+  const t0=String(text).trim(); return t0.charAt(0).toUpperCase()+t0.slice(1);
+}
+function solidsOn(){ const d=ageInDays(); return (d!=null && d>=120) || events.some(e=>e.type==='solid'); }
+// Every food tasted: first/last time, count, last reaction, any unusual reaction.
+function foodStats(){
+  const st={};
+  events.filter(e=>e.type==='solid').sort((a,b)=>a.at-b.at).forEach(e=>{
+    const d=e.data||{};
+    (d.foods||[]).forEach(k=>{
+      const r=st[k]||(st[k]={key:k,first:e.at,last:e.at,count:0,reaction:'',unusual:null});
+      r.last=e.at; r.count++; if(d.reaction) r.reaction=d.reaction; if(d.unusual==='yes') r.unusual=e.at;
+    });
+  });
+  return st;
+}
+const REACT_E={liked:'😋',meh:'😐',refused:'😖'};
+function colon(){ return settings.lang==='fr' ? ' : ' : ': '; }   // French puts a space before ':'
+function solidSummary(d){
+  const p=[(d.foods||[]).map(foodLabel).join(', ')];
+  if(d.reaction) p.push(REACT_E[d.reaction]+' '+t({liked:'Liked',meh:'So-so',refused:'Refused'}[d.reaction]));
+  if(d.unusual==='yes') p.push('⚠ '+t('unusual reaction'));
+  return p.join(' · ');
+}
 function eventConcerning(e){
+  if(e.type==='solid' && e.data && e.data.unusual==='yes') return true;
   if(e.type==='diaper' && e.data && e.data.color) return stoolConcerning(e.data.color);
   if(e.type==='temperature' && e.data){ const a=assessTemperature(e.data.celsius,e.data.method); return a.level==='bad'; }
   return false;
@@ -1238,6 +1425,7 @@ function render(){
   if(state.tab==='home') html = kindleOn() ? viewHomeKindle() : viewHome();
   else if(state.tab==='timeline') html = viewTimeline();
   else if(state.tab==='trends') html = viewTrends();
+  else if(state.tab==='foods') html = viewFoods();
   else html = viewSettings();
   setHTML(app, html);   // strips emoji when in Kindle mode
   renderNav();
@@ -1485,7 +1673,7 @@ function viewHome(){
     ? `<div class="rt" style="text-align:right"><div style="font-size:1.6rem;font-weight:800">${WMO[weatherCache.code]?WMO[weatherCache.code][1]:'🌡️'} ${weatherCache.t}°</div><div class="tiny muted">${WMO[weatherCache.code]?t(WMO[weatherCache.code][0]):''} · ${t('feels')} ${weatherCache.app}° · ${weatherCache.hum}%</div></div>`
     : `<div class="small muted">${weatherErr?t('Weather unavailable'):t('Loading…')}</div>`;
 
-  const quick=['diaper','breastfeed','bottle','temperature','sleep','cry','pump','medication','growth'].filter(k=>settings.showSleep!==false||k!=='sleep');
+  const quick=['diaper','breastfeed','bottle'].concat(solidsOn()?['solid']:[],['temperature','sleep','cry','pump','medication','growth']).filter(k=>settings.showSleep!==false||k!=='sleep');
 
   return `<div class="wrap grid" style="gap:16px">
     <div class="between">
@@ -1505,6 +1693,8 @@ function viewHome(){
     ${diaperQuickHtml()}
 
     ${settings.showSleep!==false?`<div class="card pad-s"><div class="label" style="margin:0">${t('Sleep')}</div>${slCard}</div>`:''}
+
+    ${solidsCardHtml()}
 
     <div class="card pad">
       <div class="between">
@@ -1546,6 +1736,56 @@ function viewHome(){
     <div class="center" style="padding:6px 0 4px">
       <button class="btn btn-ghost" data-act="share-app" style="font-size:.9rem">💌 ${t('Share the app with a friend')}</button>
     </div>
+  </div>`;
+}
+// Home card for starting solids (from 4 months, or once a food has been logged).
+function solidsCardHtml(){
+  if(!solidsOn()) return '';
+  const st=foodStats(), list=Object.values(st), n=list.length;
+  const fresh=list.filter(r=>Date.now()-r.first<3*DAY).sort((a,b)=>b.first-a.first)[0];
+  const lastMeal=events.filter(e=>e.type==='solid').sort((a,b)=>b.at-a.at)[0];
+  return `<div class="card pad">
+    <div class="between"><div class="label" style="margin:0">🥄 ${t('Starting solids')}</div>${n?`<button class="btn" style="background:none;color:var(--brand-d);padding:0" data-act="open-foods">${t('All foods')} ›</button>`:''}</div>
+    ${n?`<div style="font-weight:800;font-size:1.25rem;margin:6px 0 2px">${t(n===1?'foodsCount_one':'foodsCount_other',{n:n})}</div>
+      ${lastMeal?`<div class="small muted">${t('Last meal')}${colon()}${esc(solidSummary(lastMeal.data||{}))} · ${relTime(lastMeal.at)}</div>`:''}
+      ${fresh?`<div class="banner info" style="margin-top:10px">✨ ${t('newFood',{food:esc(foodLabel(fresh.key)),when:relTime(fresh.first)})}</div>`:''}`
+      :`<div class="small muted" style="margin:6px 0 2px">${t('Ready to start? Log the first spoonful.')}</div>`}
+    <button class="btn btn-block" style="margin-top:12px;background:var(--warn-l);color:var(--warn-ink)" data-act="log-food">🥄 ${t('Log a meal')}</button>
+  </div>`;
+}
+// "Foods tasted": every food by group, allergens, and the official do's and don'ts.
+function viewFoods(){
+  const st=foodStats(), list=Object.values(st);
+  const grp=k=>{ const f=FOOD_BY_KEY[k]; return f?f[1]:'other'; };
+  const date=ts=>tzShift(ts).toLocaleDateString(locale(),{day:'numeric',month:'short'});
+  const groups=FOOD_GROUPS.filter(g=>g[0]!=='allergen').map(([g,label])=>{
+    const tried=list.filter(r=>grp(r.key)===g).sort((a,b)=>a.first-b.first);
+    const untried=FOODS.filter(f=>f[1]===g && !st[f[0]]).map(f=>f[0]);
+    if(!tried.length && !untried.length) return '';
+    return `<div class="card pad"><h2 style="margin-bottom:10px">${t(label)} <span class="small muted">${tried.length}</span></h2>
+      <div class="chips">${tried.map(r=>`<button class="chip on" data-act="log-food" data-food="${esc(r.key)}">${r.unusual?'⚠ ':''}${esc(foodLabel(r.key))} ×${r.count}${r.reaction?' '+REACT_E[r.reaction]:''}</button>`).join('')}
+      ${untried.map(k=>`<button class="chip" style="opacity:.6" data-act="log-food" data-food="${esc(k)}">+ ${esc(foodLabel(k))}</button>`).join('')}</div></div>`;
+  }).join('');
+  const alg=ALLERGENS.map(([a,label])=>{
+    const rs=list.filter(r=>{ const f=FOOD_BY_KEY[r.key]; return f && f[2]===a; });
+    const first=rs.length?Math.min.apply(null,rs.map(r=>r.first)):null; const bad=rs.some(r=>r.unusual);
+    const firstKey=FOODS.find(f=>f[2]===a)[0];
+    return `<div class="between" style="padding:8px 0;border-top:1px solid var(--card-border)"><span>${t(label)}</span>
+      ${first?`<span class="small" style="font-weight:700;color:${bad?'var(--bad)':'var(--good)'}">${bad?'⚠ '+t('unusual reaction'):'✓ '+date(first)}</span>`
+             :`<button class="chip" data-act="log-food" data-food="${firstKey}">${t('Not yet')} · +</button>`}</div>`;
+  }).join('');
+  const rules=['One new food at a time, on its own, to discover its taste.','Refused? Try again a few days later — it can take up to 10 tries.','Smooth purées at first.','No added salt or sugar.','No honey before 1 year (risk of infant botulism).','No raw milk or raw-milk cheese.','Meat, fish and eggs always well cooked.','Plant drinks (almond, oat…) don’t replace milk before 1 year; no soy products before 3.'];
+  return `<div class="wrap grid" style="gap:16px">
+    <div><button class="setback" data-tab="home">‹ ${t('Home')}</button><h1 style="margin-top:4px">🥄 ${t('Foods tasted')}</h1>
+      <div class="small muted">${list.length?t(list.length===1?'foodsCount_one':'foodsCount_other',{n:list.length}):t('No foods yet')} · ${t('Tap a food to log it.')}</div></div>
+    <button class="btn btn-block" style="background:var(--warn-l);color:var(--warn-ink)" data-act="log-food">🥄 ${t('Log a meal')}</button>
+    <div class="card pad"><h2 style="margin-bottom:6px">${t('Allergens')}</h2>
+      <div class="tiny muted" style="margin-bottom:8px">${t('allergenAdvice')}</div>${alg}
+      <div class="tiny muted" style="margin-top:10px">${t('nutsAdvice')}</div></div>
+    ${groups}
+    <div class="card pad"><h2 style="margin-bottom:8px">${t('Good to know')}</h2>
+      <ul class="small" style="margin:0;padding-left:18px;line-height:1.6">${rules.map(r=>`<li>${t(r)}</li>`).join('')}</ul>
+      <div class="tiny muted" style="margin-top:10px">${t('Sources')}${colon()}<a href="https://www.santepubliquefrance.fr/nutrition-et-activite-physique/brochure/pas-a-pas-votre-enfant-mange-comme-un-grand" target="_blank" rel="noopener">Santé publique France — « Pas à pas, votre enfant mange comme un grand »</a> · <a href="https://www.anses.fr/fr/content/pas-de-miel-les-enfants-de-moins-dun-an" target="_blank" rel="noopener">ANSES (${t('honey')})</a>. ${t('General information, not medical advice.')}</div></div>
   </div>`;
 }
 // The feed card at the top of Home: time since the last feed (breast or bottle),
@@ -1980,6 +2220,7 @@ function defaultData(type){
     case 'cry': return {intensity:'crying'};
     case 'pump': return {side:'both',volumeMl:0};
     case 'medication': return {name:''};
+    case 'solid': return {foods:[], amount:'spoons', texture:'smooth', reaction:'', unusual:'no', symptoms:[]};
     default: return {};
   }
 }
@@ -2066,6 +2307,28 @@ function sheetBody(s){
     html+=`<div class="field"><label class="label">${t('Weight (kg)')}</label><input type="number" step="0.01" inputmode="decimal" data-num="weightKg" value="${d.weightKg!=null?d.weightKg:''}"></div>`;
     html+=`<div class="field"><label class="label">${t('Height (cm)')}</label><input type="number" step="0.1" inputmode="decimal" data-num="heightCm" value="${d.heightCm!=null?d.heightCm:''}"></div>`;
     html+=`<div class="field"><label class="label">${t('Head circumference (cm)')}</label><input type="number" step="0.1" inputmode="decimal" data-num="headCircumferenceCm" value="${d.headCircumferenceCm!=null?d.headCircumferenceCm:''}"></div>`;
+  } else if(s.type==='solid'){
+    const st=foodStats(); const prev=s.editing?s.editing.id:null;
+    const tried=new Set(); events.forEach(e=>{ if(e.type==='solid' && e.id!==prev) (e.data.foods||[]).forEach(k=>tried.add(k)); });
+    const sel=d.foods||[];
+    const recent=Object.values(st).sort((a,b)=>b.last-a.last).map(r=>r.key).filter(k=>sel.indexOf(k)<0).slice(0,10);
+    const starters=['carrot','zucchini','pumpkin','sweetpotato','apple','pear','banana','potato'].filter(k=>sel.indexOf(k)<0 && recent.indexOf(k)<0);
+    const pick=k=>`<button class="chip" data-act="sf-toggle" data-food="${esc(k)}">+ ${esc(foodLabel(k))}</button>`;
+    html+=`<div class="field"><label class="label">${t('Foods')}</label>
+      ${sel.length?`<div class="chips" style="margin-bottom:8px">${sel.map(k=>`<button class="chip on" data-act="sf-toggle" data-food="${esc(k)}">${esc(foodLabel(k))}${tried.has(k)?'':' ✨ '+t('new')} ✕</button>`).join('')}</div>`:''}
+      <div class="row"><input id="sfInput" list="sfList" placeholder="${t('Type a food…')}" autocomplete="off"><button class="btn btn-ghost" data-act="sf-add">${t('Add')}</button></div>
+      <datalist id="sfList">${FOODS.map(f=>`<option value="${esc(foodLabel(f[0]))}">`).join('')}</datalist>
+      <div class="chips" style="margin-top:8px">${(recent.length?recent:starters).map(pick).join('')}</div></div>`;
+    html+=`<div class="field"><label class="label">${t('Amount')}</label>${chipgroup('amount',[{v:'taste',l:'Just a taste'},{v:'spoons',l:'A few spoons'},{v:'half',l:'Half a portion'},{v:'full',l:'A full portion'}],d.amount)}</div>`;
+    html+=`<div class="field"><label class="label">${t('Texture')}</label>${chipgroup('texture',[{v:'smooth',l:'Smooth'},{v:'mashed',l:'Mashed'},{v:'pieces',l:'Soft pieces'}],d.texture)}</div>`;
+    html+=`<div class="field"><label class="label">${t('Reaction')}</label>${chipgroup('reaction',[{v:'liked',l:'Liked',e:'😋'},{v:'meh',l:'So-so',e:'😐'},{v:'refused',l:'Refused',e:'😖'}],d.reaction)}</div>`;
+    html+=`<div class="field"><label class="label">${t('Unusual reaction?')}</label>${chipgroup('unusual',[{v:'no',l:'No'},{v:'yes',l:'Yes'}],d.unusual)}</div>`;
+    if(d.unusual==='yes'){
+      const sy=d.symptoms||[]; const severe=sy.indexOf('swelling')>=0 || sy.indexOf('breathing')>=0;
+      html+=`<div class="field"><div class="chips">${[['rash','Redness / rash'],['vomit','Vomiting'],['diarrhea','Diarrhoea'],['swelling','Swelling of face or lips'],['breathing','Difficulty breathing']].map(([v,l])=>`<button class="chip ${sy.indexOf(v)>=0?'on':''}" data-act="sf-sym" data-v="${v}">${t(l)}</button>`).join('')}</div></div>`;
+      html+= severe ? `<div class="banner bad" style="margin-bottom:16px">🚨 ${t('Call the emergency services now (15 or 112).')}</div>`
+                    : `<div class="banner warn" style="margin-bottom:16px">⚠ ${t('Stop this food and talk to your doctor before offering it again.')}</div>`;
+    }
   }
   // common time + caregiver + note
   const tadj=[['Now',0],['-5m',5],['-15m',15],['-30m',30],['-1h',60],['-2h',120]];
@@ -2081,6 +2344,11 @@ function sheetBody(s){
 function saveSheet(){
   const s=state.sheet; if(!s) return;
   const d=Object.assign({},s.draft);
+  if(s.type==='solid'){
+    const inp=document.getElementById('sfInput'); if(inp && inp.value.trim()){ const k=foodKey(inp.value); if((d.foods||[]).indexOf(k)<0) d.foods=(d.foods||[]).concat(k); }
+    if(!(d.foods||[]).length){ showToast(t('Add at least one food.')); return; }
+    if(d.unusual!=='yes') d.symptoms=[];
+  }
   let durationSec = (s.endAt && s.endAt>s.at) ? Math.round((s.endAt-s.at)/1000) : undefined;
   if(s.type==='breastfeed'){ const tot=(d.leftSec||0)+(d.rightSec||0); d.durationSec = tot>0?tot:durationSec; }
   else if(s.type==='sleep'||s.type==='cry'||s.type==='pump'){ if(durationSec!=null) d.durationSec=durationSec; }
@@ -2186,6 +2454,11 @@ document.addEventListener('click', (ev)=>{
     else { const okc=copyText(url); if(okc){ el.textContent=t('Copied ✓'); setTimeout(()=>{ if(el&&el.dataset.act===act) el.textContent=t(act==='share-display'?'Copy display link':'Copy setup link'); },1500); } }
     return;
   }
+  if(act==='sf-add'){ const inp=document.getElementById('sfInput'); if(state.sheet && inp && inp.value.trim()){ const k=foodKey(inp.value); const f=state.sheet.draft.foods||[]; if(f.indexOf(k)<0) state.sheet.draft.foods=f.concat(k); renderSheet(); } return; }
+  if(act==='sf-toggle'){ if(state.sheet){ const k=el.dataset.food, f=state.sheet.draft.foods||[]; state.sheet.draft.foods = f.indexOf(k)>=0 ? f.filter(x=>x!==k) : f.concat(k); renderSheet(); } return; }
+  if(act==='sf-sym'){ if(state.sheet){ const v=el.dataset.v, a=state.sheet.draft.symptoms||[]; state.sheet.draft.symptoms = a.indexOf(v)>=0 ? a.filter(x=>x!==v) : a.concat(v); renderSheet(); } return; }
+  if(act==='log-food'){ openSheet('solid',null,{data:{foods:el.dataset.food?[el.dataset.food]:[]}}); return; }
+  if(act==='open-foods'){ state.tab='foods'; render(); window.scrollTo(0,0); return; }
   if(act==='set-open'){ state.setSec=el.dataset.sec; render(); window.scrollTo(0,0); return; }
   if(act==='set-back'){ state.setSec=null; render(); window.scrollTo(0,0); return; }
   if(act==='share-app'){
@@ -2210,6 +2483,9 @@ document.addEventListener('click', (ev)=>{
   if(act==='support-link'){ try{ window.open(SUPPORT_URL,'_blank','noopener'); }catch(e){} return saveSettings({ supportOpened:true }); }
   if(act==='log-vitd'){ addEvent({type:'medication', at:Date.now(), caregiver:settings.currentCaregiver, data:{name:t('Vitamin D'), dose:'400 IU'}}); render(); return; }
 });
+
+// Enter in the food box adds the food.
+document.addEventListener('keydown', ev=>{ if(ev.key==='Enter' && ev.target && ev.target.id==='sfInput'){ ev.preventDefault(); const b=sheetRoot.querySelector('[data-act=sf-add]'); if(b) b.click(); } });
 
 // One-tap diaper buttons: tap = log now, long press = full form.
 let qdTimer=null, qdLong=false;
