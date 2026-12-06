@@ -31,6 +31,43 @@
     --label:#7c8aa3; --info-bg:#0e2a3a; --info-ink:#bae6fd; --ev-active:#1b2436;
     --nav-bg:rgba(17,24,39,.96); --daycap:linear-gradient(#0b1220,#0b1220dd);
   }
+  /* Night: warm and dim between 21:00 and 07:00, like the bedside display. */
+  :root[data-theme="night"]{
+    color-scheme: dark;
+    --brand:#e7b072; --brand-d:#f1c48f; --bg:#171310; --ink:#efe6da; --muted:#b3a596;
+    --line:#3a3029; --card:#211b17; --card-border:#2e2620; --pink:#c97f94; --pink-l:#35262a; --pink-ink:#eab0c0;
+    --indigo:#8f84bd; --indigo-l:#29243a; --indigo-ink:#d0c7ee;
+    --good:#8fc7a0; --good-l:#1d2a21; --good-ink:#b9dfc3; --warn:#e7b072; --warn-l:#33271a; --warn-ink:#f1c48f;
+    --bad:#e08e86; --bad-l:#3a201d; --bad-ink:#f0b5ae;
+    --field-bg:#1c1713; --ghost-bg:#2b241e; --ghost-ink:#e6dccf; --chip-bg:#211b17; --chip-ink:#d6cabb;
+    --label:#8a7d6e; --info-bg:#2b2219; --info-ink:#e9cfa6; --ev-active:#2a221d;
+    --nav-bg:rgba(23,19,16,.96); --daycap:linear-gradient(#171310,#171310dd);
+  }
+  /* Home: the feed card (answers "when did she last eat, which side?") */
+  .hero-feed .hf-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .hero-feed .hf-since{min-width:0}
+  .hero-feed .hf-big{font-family:ui-rounded,'SF Pro Rounded',system-ui,sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .hero-feed.late .hf-big{color:var(--warn)}
+  .hero-feed .hf-none{font-size:1.05rem;font-weight:600;margin:8px 0 2px}
+  .hero-feed .hf-next{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .hero-feed .hf-sides{display:flex;gap:8px}
+  .hero-feed .hf-sd{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.15rem;background:var(--ghost-bg);color:var(--muted)}
+  .hero-feed .hf-sd.on{background:var(--pink);color:#fff;box-shadow:0 0 0 4px var(--pink-l)}
+  .hero-feed .hf-go{margin-top:14px;background:var(--pink);color:#fff;padding:15px;font-size:1.05rem}
+  .hero-feed .hf-alt{display:block;margin:8px auto 0;background:none;border:none;color:var(--muted);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer;padding:4px 10px}
+  /* Home: one-tap diapers */
+  .dq-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .dq-b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:14px;border:1px solid var(--card-border);background:var(--ghost-bg);color:var(--ink);font:inherit;font-size:1.35rem;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+  .dq-b span{font-size:.82rem;font-weight:700}
+  .dq-b:active{transform:scale(.97)}
+  /* Toast with Undo */
+  #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:45;max-width:calc(100% - 32px);display:flex;align-items:center;gap:14px;background:#0f172a;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;font-size:.92rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  #toast button{background:none;border:none;color:#7dd3fc;font:inherit;font-weight:800;padding:6px 4px;cursor:pointer}
+  #toast{width:max-content}
+  #toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #toast button{flex:0 0 auto}
+  :root[data-kindle="1"] #toast{background:#000;transition:none}
   *{box-sizing:border-box}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--ink);
@@ -93,6 +130,15 @@
   .updbar{position:fixed;left:12px;right:12px;bottom:72px;z-index:60;max-width:456px;margin:0 auto;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:600;cursor:pointer}
   .ev:active{background:var(--ev-active)}
   .ev+.ev{border-top:1px solid var(--card-border)}
+  .setlist{padding:4px}
+  .setrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px;text-align:left;border:none;background:none;color:inherit;font:inherit;border-radius:12px;cursor:pointer}
+  .setrow+.setrow{border-top:1px solid var(--card-border);border-radius:0}
+  .setrow .ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:var(--ghost-bg);flex:0 0 auto}
+  .setrow .mid{display:flex;flex-direction:column;min-width:0;flex:1}
+  .setrow .ttl{font-weight:700}
+  .setrow .sub{font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .setrow .chev{color:var(--muted);font-size:1.5rem;line-height:1}
+  .setback{background:none;border:none;color:var(--brand-d);font:inherit;font-weight:700;padding:4px 0;cursor:pointer}
   .ev .ic{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex:0 0 auto}
   .ev .mid{display:flex;flex-direction:column;min-width:0;flex:1}
   .ev .ttl{font-weight:700}
@@ -150,6 +196,26 @@
   :root[data-kindle="1"] .chip.on{background:#000;color:#fff;border-color:#000}
   :root[data-kindle="1"] input,:root[data-kindle="1"] textarea,:root[data-kindle="1"] select{border:2px solid #000;border-radius:8px}
   :root[data-kindle="1"] input:focus,:root[data-kindle="1"] textarea:focus,:root[data-kindle="1"] select:focus{box-shadow:none;border-color:#000}
+  /* Sync status, visible on every screen: a moving line on top + a chip above
+     the tab bar while syncing (under open sheets), a banner when offline or failing. */
+  #syncBar{position:sticky;top:0;z-index:35}
+  .sync-line{position:fixed;top:0;left:0;right:0;height:3px;z-index:61;overflow:hidden}
+  .sync-line::before{content:'';position:absolute;top:0;bottom:0;width:40%;background:var(--brand);border-radius:3px;animation:syncline 1.1s ease-in-out infinite}
+  @keyframes syncline{from{left:-40%}to{left:100%}}
+  .sync-chip{position:fixed;bottom:70px;bottom:calc(70px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:39;padding:9px 16px;border-radius:18px;font-size:.95rem;text-align:center;line-height:1.3;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--card-border);box-shadow:0 4px 14px rgba(0,0,0,.18);width:max-content;max-width:calc(100% - 32px)}
+  .sync-chip.ok{color:var(--good)}
+  .spin{display:inline-block;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sync-banner{padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));font-size:.95rem;font-weight:600;text-align:center}
+  .sync-banner.warn{background:var(--warn-l);color:var(--warn-ink)}
+  .sync-banner.bad{background:var(--bad-l);color:var(--bad-ink);cursor:pointer}
+  :root[data-kindle="1"] .sync-chip{background:#fff;color:#000;border:2px solid #000;box-shadow:none}
+  :root[data-kindle="1"] .sync-banner{background:#fff;color:#000;border-bottom:2px solid #000;font-size:1.05rem;font-weight:700;padding:12px 16px}
+  :root[data-kindle="1"] .sync-banner.k-busy{background:#000;color:#fff;font-size:1.15rem;padding:14px 16px}
+  :root[data-kindle="1"] .sync-banner.k-idle{font-size:1rem;padding:8px 16px}
+  :root[data-kindle="1"] .setrow .ic{display:none}
+  :root[data-kindle="1"] .setrow+.setrow{border-top:2px solid #000}
+  :root[data-kindle="1"] .setback{color:#000;text-decoration:underline}
   :root[data-kindle="1"] .banner{border:2px solid #000;background:#fff!important;color:#000!important;font-weight:600}
   :root[data-kindle="1"] .stat.good,:root[data-kindle="1"] .stat.warn{border:2px solid #000;background:#fff}
   :root[data-kindle="1"] .nav{backdrop-filter:none;background:#fff;border-top:2px solid #000}
@@ -236,6 +302,7 @@
 </style>
 </head>
 <body>
+<div id="syncBar"></div>
 <div id="app"></div>
 <nav class="nav">
   <div class="inner" id="nav"></div>
@@ -244,7 +311,11 @@
 
 <script>
 "use strict";
-const APP_VERSION = '2026-06-29.25';   // bumped on each deploy to trigger the update banner
+const APP_VERSION = '2026-06-29.47';   // bumped on each deploy to trigger the update banner
+// Pay-what-you-want link (e.g. Ko-fi). Empty = the support prompt and Settings card stay hidden.
+const SUPPORT_URL = 'https://ko-fi.com/taidoan';
+// Public website shared by "Share the app with a friend" (never the sync link).
+const SITE_URL = 'https://doantientai.github.io/Baby-care-tracker-/about.html';
 /* ============================================================ Baby Care Tracker
    Single-file app. No build, no server. Data is stored in this browser
    (localStorage). General newborn-care guidance — not medical advice.
@@ -255,6 +326,7 @@ const LS = {
   settings: 'bct.settings',
   events: 'bct.events',
   timers: 'bct.timers',
+  story: 'bct.story',   // {at, feed}: when / during which feed the story link was last shown
   outbox: 'bct.outbox',
   lastSync: 'bct.lastsync',
 };
@@ -268,8 +340,11 @@ const DEFAULT_SETTINGS = {
   lang: 'en', theme: 'system',
   vitDEnabled: true, vitDTime: '07:00',
   showSleep: true,
+  supportOpened: false,  // the pay-what-you-want link was opened → stop all nudges
+  storyHidden: false,    // the "Our story" link during feeds was dismissed (✕)
   kindle: false,
   tzOffset: null,   // null = use this device's own clock/zone; else fixed UTC offset in minutes
+  nightAuto: true,  // warm, dim colours from 21:00 to 07:00
 };
 function loadJSON(key, fallback){ try{ const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; }catch(e){ return fallback; } }
 function saveJSON(key, v){ localStorage.setItem(key, JSON.stringify(v)); }
@@ -291,6 +366,18 @@ const DISPLAY = /[?&]display=1/.test(location.search);
 // and then strip it from the address bar so the key isn't left lying around.
 (function(){
   try{
+    // Short form: #k=<Apps Script deployment ID>[&t=<secret>] — far less to type
+    // on a Kindle / camera-less tablet. Only the ID varies in the /exec URL.
+    const ks=location.hash.match(/[#&]k=([A-Za-z0-9_-]+)/);
+    if(ks){
+      const ts=location.hash.match(/[#&]t=([^&#]+)/);
+      settings.syncUrl='https://script.google.com/macros/s/'+ks[1]+'/exec';
+      settings.syncToken=ts?decodeURIComponent(ts[1]):'';
+      saveJSON(LS.settings, settings);
+      if(history.replaceState) history.replaceState(null,'',location.pathname+location.search);
+      return;
+    }
+    // Long form (older links): #setup=<base64url JSON> — still supported.
     const m=(location.hash+'&'+location.search).match(/[#?&]setup=([^&#]+)/);
     if(!m) return;
     let b=decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/');
@@ -308,6 +395,11 @@ const DISPLAY = /[?&]display=1/.test(location.search);
 })();
 // Build a shareable link that embeds the current sync config in the fragment.
 function setupLink(withDisplay){
+  const base0=(location.origin&&location.origin!=='null'?location.origin+location.pathname:location.href.split(/[?#]/)[0]);
+  const id=(settings.syncUrl||'').match(/^https:\/\/script\.google\.com\/macros\/s\/([A-Za-z0-9_-]+)\/exec\/?$/);
+  if(id){   // short, hand-typeable form
+    return base0+(withDisplay?'?display=1':'')+'#k='+id[1]+(settings.syncToken?'&t='+encodeURIComponent(settings.syncToken):'');
+  }
   const cfg={u:settings.syncUrl||'', t:settings.syncToken||'', la:settings.lat, lo:settings.lon, ll:settings.locationLabel};
   const enc=btoa(unescape(encodeURIComponent(JSON.stringify(cfg)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   const base=(location.origin&&location.origin!=='null'?location.origin+location.pathname:location.href.split(/[?#]/)[0]);
@@ -322,7 +414,9 @@ function copyText(s){
 function saveSettings(patch){ settings = Object.assign({}, settings, patch); saveJSON(LS.settings, settings); applyTheme(); render(); }
 
 // Theme: 'system' follows the OS; 'light'/'dark' force it.
+function isNightNow(){ const h=tzShift(Date.now()).getHours(); return h>=21 || h<7; }
 function resolvedTheme(){
+  if(settings.nightAuto!==false && isNightNow()) return 'night';
   if(settings.theme==='light'||settings.theme==='dark') return settings.theme;
   return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
 }
@@ -334,7 +428,7 @@ function applyTheme(){
   if(k) document.documentElement.setAttribute('data-kindle', '1');
   else document.documentElement.removeAttribute('data-kindle');
   const meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', k ? '#ffffff' : (r==='dark' ? '#0b1220' : '#0ea5e9'));
+  if(meta) meta.setAttribute('content', k ? '#ffffff' : (r==='night' ? '#171310' : r==='dark' ? '#0b1220' : '#0ea5e9'));
 }
 if(window.matchMedia){
   try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{ if(settings.theme==='system') applyTheme(); }); }catch(e){}
@@ -362,7 +456,9 @@ function deleteEvent(id){
 /* -------------------------------------------------- Google Sheet sync ------ */
 // Persists the log to a shared Google Sheet via an Apps Script web app, so both
 // parents see the same data. Fully optional: with no URL set the app is local.
-let syncState = { syncing:false, last: loadJSON(LS.lastSync, null), error:null };
+// fresh: pulled from the Sheet since the app was opened / brought back — until
+// then the screen may be missing the other phone's entries, so say so loudly.
+let syncState = { syncing:false, last: loadJSON(LS.lastSync, null), error:null, fresh:false, loud:false, flashUntil:0 };
 function syncReady(){ return !!(settings.syncUrl && /^https?:\/\//.test(settings.syncUrl)); }
 function loadOutbox(){ return loadJSON(LS.outbox, []); }
 function saveOutbox(b){ saveJSON(LS.outbox, b); }
@@ -402,29 +498,70 @@ function mergeRemote(remote){
     if(!local || (r.updatedAt||0) > (local.updatedAt||0)){ byId[id] = r; changed=true; }
   });
   if(changed){ events = Object.values(byId).filter(e=>!e.deleted); persistEvents(); }
+  return changed;
 }
-async function pull(){ if(!syncReady()) return; const j = await apiCall({ action:'list' }); mergeRemote(j.events || []); }
+async function pull(){ if(!syncReady()) return false; const j = await apiCall({ action:'list' }); return mergeRemote(j.events || []); }
 let pushTimer = null;
 function pushSoon(){
   if(!syncReady()){ updateSyncUI(); return; }
   clearTimeout(pushTimer);
   pushTimer = setTimeout(()=>{
-    syncState.syncing = true; updateSyncUI();
+    syncStart();
     flushOutbox()
       .then(()=>{ syncState.last = Date.now(); saveJSON(LS.lastSync, syncState.last); syncState.error = null; })
       .catch(e=>{ syncState.error = e.message; })
-      .finally(()=>{ syncState.syncing = false; updateSyncUI(); });
+      .finally(syncEnd);
   }, 400);
 }
 async function syncNow(){
   if(!syncReady()){ updateSyncUI(); return; }
-  syncState.syncing = true; syncState.error = null; updateSyncUI();
+  syncState.error = null; syncStart();
+  let changed = false;
   try{
     await flushOutbox();
-    await pull();
-    syncState.last = Date.now(); saveJSON(LS.lastSync, syncState.last);
+    changed = await pull();
+    syncState.last = Date.now(); saveJSON(LS.lastSync, syncState.last); syncState.fresh = true;
   }catch(e){ syncState.error = e.message || 'sync error'; }
-  syncState.syncing = false; updateSyncUI(); render();
+  syncEnd();
+  if(!kindleOn() || changed) render();   // e-ink: only redraw when the data actually changed
+}
+// A sync is "loud" (chip on screen) when it brings the other phone's entries for
+// the first time since opening, or sends entries logged here; quiet otherwise.
+function syncStart(){ syncState.syncing = true; syncState.loud = !syncState.fresh || loadOutbox().length>0; updateSyncUI(); }
+function syncEnd(){
+  syncState.syncing = false;
+  if(syncState.loud && !syncState.error){ syncState.flashUntil = Date.now()+1500; setTimeout(updateSyncUI, 1600); }
+  updateSyncUI();
+}
+// Back to the app after a while → the data may be stale again.
+function resumeSync(){
+  if(!syncReady() || syncState.syncing) return;
+  if(Date.now()-(syncState.last||0) > 120000) syncState.fresh = false;
+  syncNow();
+}
+function syncPlural(k,n){ return t(k+(n===1?'_one':'_other'),{n:n}); }
+function syncBarHtml(){
+  if(!syncReady()) return '';
+  const p=loadOutbox().length;
+  if(kindleOn()){
+    // E-ink: a still bar at the top of every screen, always there while connected,
+    // so the state can be read at a glance without catching a short-lived chip.
+    if(syncState.syncing && syncState.loud) return `<div class="sync-banner k-busy" role="status">${p?syncPlural('syncSending',p):t('Getting the latest entries…')}</div>`;
+    if(navigator.onLine===false) return `<div class="sync-banner warn" role="status">${p?syncPlural('syncOffline',p):t('Offline — the other phone’s latest entries may be missing')}</div>`;
+    if(syncState.error) return `<div class="sync-banner bad" role="status" data-act="sync-now">${t('Sync failed')}${p?' · '+syncPlural('syncPending',p):''} · <u>${t('Retry')}</u></div>`;
+    return `<div class="sync-banner k-idle" role="status">✓ ${t('Up to date')}</div>`;
+  }
+  if(syncState.syncing){
+    const line = '<div class="sync-line"></div>';
+    if(DISPLAY || !syncState.loud) return line;
+    const msg = p ? syncPlural('syncSending',p) : t('Getting the latest entries…');
+    return line+`<div class="sync-chip" role="status"><span class="spin">⟳</span> ${msg}</div>`;
+  }
+  if(DISPLAY) return '';
+  if(navigator.onLine===false) return `<div class="sync-banner warn" role="status">📴 ${p?syncPlural('syncOffline',p):t('Offline — the other phone’s latest entries may be missing')}</div>`;
+  if(syncState.error) return `<div class="sync-banner bad" role="status" data-act="sync-now">⚠ ${t('Sync failed')}${p?' · '+syncPlural('syncPending',p):''} · <u>${t('Retry')}</u></div>`;
+  if(syncState.flashUntil>Date.now()) return `<div class="sync-chip ok" role="status">✓ ${t('Up to date')}</div>`;
+  return '';
 }
 function syncStatusHtml(){
   if(!syncReady()) return '<span class="muted">'+t('Not connected — paste your Google Sheet web-app URL above, then Sync.')+'</span>';
@@ -434,14 +571,17 @@ function syncStatusHtml(){
   return '<span style="color:var(--good)">✓ '+t('Synced')+'</span>'+(syncState.last?(' · '+relTime(syncState.last)):'')+(p?(' · '+p+' '+t('pending')):'');
 }
 function syncPillHtml(){
-  if(!syncReady()) return '';
+  if(!syncReady() || kindleOn()) return '';   // the Kindle has the status bar on top instead
   if(syncState.syncing) return '⟳ '+t('Syncing…');
+  if(navigator.onLine===false) return '<span style="color:var(--warn)">📴 '+t('Offline')+'</span>';
   if(syncState.error) return '<span style="color:#dc2626">⚠ '+t('sync error')+'</span>';
   return '<span style="color:var(--good)">✓ '+t('Sheet synced')+'</span>';
 }
 function updateSyncUI(){
   const s = document.getElementById('syncStatus'); if(s) s.innerHTML = syncStatusHtml();
   const p = document.getElementById('syncPill'); if(p) p.innerHTML = syncPillHtml();
+  const b = document.getElementById('syncBar'), h = syncBarHtml();
+  if(b && b.__html!==h){ b.__html=h; setHTML(b, h); }   // skip no-op writes (e-ink repaints)
 }
 
 /* ----------------------------------------------------------------- i18n ----- */
@@ -449,6 +589,18 @@ function updateSyncUI(){
 // templated strings (with {placeholders}). Unknown keys fall back to themselves.
 const EN = {
   day_one:'{n} day old', day_other:'{n} days old',
+  syncSending_one:'Sending 1 entry…', syncSending_other:'Sending {n} entries…',
+  syncPending_one:'1 entry not sent yet', syncPending_other:'{n} entries not sent yet',
+  syncOffline_one:'Offline — 1 entry will be sent when you’re back online', syncOffline_other:'Offline — {n} entries will be sent when you’re back online',
+  ageShort_d:'{n}d', ageShort_w:'{n}w', setVitD:'Vitamin D at {time}', sinceM:'{m} min', sinceH:'{h}h {m}', diaperLogged:'🧷 Diaper logged: {kind}',
+  occ_weight:'🎉 {name} is back to birth weight!',
+  occ_month:'🎂 {name} is 1 month old! Well done on this first month.',
+  occ_days100:'💯 100 days with {name}!',
+  occ_days100_n:'💯 100 days with {name}: {feeds} feeds, {diapers} diapers.',
+  occ_year:'🎈 {name} is 1 year old!',
+  occ_year_n:'🎈 {name} is 1 year old! Year one: {feeds} feeds, {diapers} diapers.',
+  sclose_month:'Happy first month, {name} 💛',
+  sclose_year:'Happy birthday, {name} 🎂💛',
   nursery:'🛏️ Keep the nursery at {min}–{max}°C for safe sleep (ideal ~{ideal}°C).',
   target:'target ≥ {n}/day',
   lastRel:'last {rel}',
@@ -467,6 +619,18 @@ const EN = {
 const FR = {
   // templated
   day_one:'{n} jour', day_other:'{n} jours',
+  syncSending_one:'Envoi d’1 entrée…', syncSending_other:'Envoi de {n} entrées…',
+  syncPending_one:'1 entrée pas encore envoyée', syncPending_other:'{n} entrées pas encore envoyées',
+  syncOffline_one:'Hors ligne — 1 entrée sera envoyée au retour du réseau', syncOffline_other:'Hors ligne — {n} entrées seront envoyées au retour du réseau',
+  ageShort_d:'{n} j', ageShort_w:'{n} sem.', setVitD:'Vitamine D à {time}', sinceM:'{m} min', sinceH:'{h} h {m}', diaperLogged:'🧷 Couche notée : {kind}',
+  occ_weight:'🎉 {name} a retrouvé son poids de naissance !',
+  occ_month:'🎂 {name} a 1 mois ! Bravo pour ce premier mois.',
+  occ_days100:'💯 100 jours avec {name} !',
+  occ_days100_n:'💯 100 jours avec {name} : {feeds} tétées, {diapers} couches.',
+  occ_year:'🎈 {name} a 1 an !',
+  occ_year_n:'🎈 {name} a 1 an ! Sa première année : {feeds} tétées, {diapers} couches.',
+  sclose_month:'Joyeux premier mois, {name} 💛',
+  sclose_year:'Joyeux anniversaire, {name} 🎂💛',
   nursery:'🛏️ Maintenez la chambre à {min}–{max}°C pour un sommeil sûr (idéal ~{ideal}°C).',
   target:'objectif ≥ {n}/jour',
   lastRel:'dernier {rel}',
@@ -518,6 +682,21 @@ const FR = {
   'Since last feed':'Depuis le dernier repas',
   'Time zone':'Fuseau horaire','Device default':'Réglage de l’appareil','Now showing':'Affiche maintenant',
   'Always-on display':'Écran permanent','A read-only breastfeeding dashboard for an always-on phone in landscape (black screen): time since last feed and next side. Bookmark the page it opens.':'Un tableau d’allaitement en lecture seule pour un téléphone toujours allumé en paysage (écran noir) : temps depuis le dernier repas et prochain sein. Ajoutez la page ouverte aux favoris.','Open display':'Ouvrir l’écran',
+  'Free, no ads, no tracking. If it helps your family, you can pay what you want.':'Gratuite, sans pub ni pistage. Si elle aide votre famille, vous pouvez donner ce que vous voulez.',
+  'Support the project':'Soutenir le projet',
+  'Enjoy the feed 💛':'Bonne tétée 💛',
+  'Well done! 💛':'Bravo ! 💛',
+  'Here’s to the first 100 days 💛':'Bravo pour ces 100 jours 💛',
+  'Thank you for being here 💛':'Merci d’être là 💛',
+  'Our story':'Notre histoire','Read our story':'Lire notre histoire','Hide':'Masquer',
+  'Enjoying the app? Read the story':'Vous aimez l’appli ? Lisez son histoire',
+  '🥐 Buy us a croissant':'🥐 Nous offrir un croissant',
+  'Summer 2026, in the middle of a heatwave, at the Versailles maternity ward (Hôpital André Mignot). Two fans running, the windows wide open, and our daughter A. just born.':'Été 2026, en pleine canicule, à la maternité de Versailles (Hôpital André Mignot). Deux ventilateurs, les fenêtres grandes ouvertes, et notre fille A. qui vient de naître.',
+  'It’s 3am. We write everything on the sheet the nurses gave us and in our phone notes, but it soon isn’t enough: which breast last time? How long ago? What colour was the poop?':'Il est 3 h du matin. On note tout sur la feuille donnée par les infirmières et dans les notes du téléphone, mais c’est vite trop limité : quel sein la dernière fois ? Il y a combien de temps ? Et la couleur des selles ?',
+  'So while Alex was breastfeeding, Taï started writing this app — on his phone. It has been with us every night since.':'Alors, pendant qu’Alex allaitait, Taï a commencé à écrire cette appli — sur son téléphone. Depuis, elle nous accompagne chaque nuit.',
+  'It’s free, with no ads, and your data stays with you. If it helps you too, you can buy us a croissant 🥐, a bottle of milk 🍼 or a pack of diapers — whatever you like. It helps us keep improving it.':'Elle est gratuite, sans pub, et vos données restent chez vous. Si elle vous aide aussi, vous pouvez nous offrir un croissant 🥐, un biberon de lait 🍼 ou un paquet de couches — ce que vous voulez. Ça nous aide à continuer de l’améliorer.',
+  'Hang in there tonight 💛':'Courage pour cette nuit 💛',
+  '— Taï & Alex, parents of A.':'— Taï & Alex, parents d’A.',
   'Next side':'Prochain sein','Last diaper':'Dernière couche','Next':'Prochain','Due':'À donner','Given':'Donnée',
   'Share this app, already connected':'Partager l’app, déjà connectée','Sends a link that sets up the Sheet automatically. ⚠️ It contains your private key — share only with people you trust.':'Envoie un lien qui configure la feuille automatiquement. ⚠️ Il contient votre clé privée — à ne partager qu’avec des personnes de confiance.','Copy setup link':'Copier le lien','Copy display link':'Copier le lien écran','Copied ✓':'Copié ✓','Fullscreen':'Plein écran',
   'Only if this device shows the wrong time (e.g. a Kindle stuck on UTC). Fixed offset — adjust at daylight-saving changes.':'Seulement si cet appareil affiche la mauvaise heure (ex. un Kindle bloqué sur UTC). Décalage fixe — à ajuster aux changements d’heure.',
@@ -531,6 +710,37 @@ const FR = {
   'Not connected — paste your Google Sheet web-app URL above, then Sync.':"Non connecté — collez l'URL de votre Google Sheet ci-dessus, puis Synchroniser.",
   'Synced':'Synchronisé','Syncing…':'Synchronisation…','pending':'en attente',
   'Sheet synced':'Sheet synchronisé','sync error':'erreur de synchro',
+  'Getting the latest entries…':'Récupération des dernières entrées…',
+  'Up to date':'À jour','Offline':'Hors ligne',
+  'No feed yet':'Pas encore de repas',
+  'Start on the left':'Commencer à gauche',
+  'Start on the right':'Commencer à droite',
+  'or left':'ou à gauche',
+  'or right':'ou à droite',
+  'Diaper — one tap':'Couche — un appui',
+  'Hold for details':'Appui long : détails',
+  'Undo':'Annuler',
+  'Undone':'Annulé',
+  'Night mode':'Mode nuit',
+  'Warm, dim colours at night, like the bedside display.':'Couleurs chaudes et douces la nuit, comme l’écran de chevet.',
+  'Automatic, 9pm–7am':'Automatique, 21 h – 7 h',
+  'Baby & family':'Bébé & famille',
+  'Sharing between phones':'Partage entre téléphones',
+  'Reminders & tracking':'Rappels & suivi',
+  'Display':'Affichage',
+  'Devices':'Appareils',
+  'Data & about':'Données & à propos',
+  'Not connected':'Non connecté',
+  'Connected':'Connecté',
+  'Help & links':'Aide & liens',
+  'Step-by-step guide':'Guide pas à pas',
+  'Website':'Le site',
+  'Share the app with a friend':'Partager l’appli avec vos proches',
+  'Baby Care Tracker: the baby log made by parents, for parents. Free, no ads, no account.':'Baby Care Tracker : le carnet de bébé fait par des parents, pour des parents. Gratuit, sans pub, sans compte.',
+  'Link copied ✓':'Lien copié ✓',
+  'Sync failed':'Échec de la synchronisation',
+  'Retry':'Réessayer',
+  'Offline — the other phone’s latest entries may be missing':'Hors ligne — les dernières entrées de l’autre téléphone peuvent manquer',
   'How to set this up (5 min)':'Comment configurer (5 min)',
   'Create a new Google Sheet.':'Créez un nouveau Google Sheet.',
   'In it: <b>Extensions → Apps Script</b>.':'Dans celui-ci : <b>Extensions → Apps Script</b>.',
@@ -593,6 +803,18 @@ const FR = {
 const VI = {
   // templated
   day_one:'{n} ngày tuổi', day_other:'{n} ngày tuổi',
+  syncSending_one:'Đang gửi 1 mục…', syncSending_other:'Đang gửi {n} mục…',
+  syncPending_one:'1 mục chưa được gửi', syncPending_other:'{n} mục chưa được gửi',
+  syncOffline_one:'Mất kết nối — 1 mục sẽ được gửi khi có mạng lại', syncOffline_other:'Mất kết nối — {n} mục sẽ được gửi khi có mạng lại',
+  ageShort_d:'{n} ngày', ageShort_w:'{n} tuần', setVitD:'Vitamin D lúc {time}', sinceM:'{m} phút', sinceH:'{h} giờ {m}', diaperLogged:'🧷 Đã ghi tã: {kind}',
+  occ_weight:'🎉 {name} đã lấy lại cân nặng lúc sinh!',
+  occ_month:'🎂 Chúc mừng đầy tháng {name}! Bạn đã làm rất tốt.',
+  occ_days100:'💯 100 ngày bên {name}!',
+  occ_days100_n:'💯 100 ngày bên {name}: {feeds} cữ bú, {diapers} lần thay tã.',
+  occ_year:'🎈 Chúc mừng thôi nôi {name}!',
+  occ_year_n:'🎈 Chúc mừng thôi nôi {name}! Năm đầu tiên: {feeds} cữ bú, {diapers} lần thay tã.',
+  sclose_month:'Chúc mừng đầy tháng {name} 💛',
+  sclose_year:'Chúc mừng thôi nôi {name} 🎂💛',
   nursery:'🛏️ Giữ phòng ở {min}–{max}°C để bé ngủ an toàn (lý tưởng ~{ideal}°C).',
   target:'mục tiêu ≥ {n}/ngày',
   lastRel:'gần nhất {rel}',
@@ -644,6 +866,21 @@ const VI = {
   'Since last feed':'Từ lần bú trước',
   'Time zone':'Múi giờ','Device default':'Theo thiết bị','Now showing':'Đang hiển thị',
   'Always-on display':'Màn hình luôn bật','A read-only breastfeeding dashboard for an always-on phone in landscape (black screen): time since last feed and next side. Bookmark the page it opens.':'Bảng cho bú chỉ đọc cho điện thoại luôn bật ở chế độ ngang (nền đen): thời gian từ lần bú trước và bên tiếp theo. Lưu trang mở ra vào dấu trang.','Open display':'Mở màn hình',
+  'Free, no ads, no tracking. If it helps your family, you can pay what you want.':'Miễn phí, không quảng cáo, không theo dõi. Nếu ứng dụng giúp ích cho gia đình bạn, bạn có thể ủng hộ tùy tâm.',
+  'Support the project':'Ủng hộ dự án',
+  'Enjoy the feed 💛':'Chúc bé bú ngon 💛',
+  'Well done! 💛':'Chúc mừng bạn! 💛',
+  'Here’s to the first 100 days 💛':'Chúc mừng 100 ngày 💛',
+  'Thank you for being here 💛':'Cảm ơn bạn đã ở đây 💛',
+  'Our story':'Câu chuyện của chúng tôi','Read our story':'Đọc câu chuyện của chúng tôi','Hide':'Ẩn',
+  'Enjoying the app? Read the story':'Bạn thích ứng dụng này chứ? Đọc câu chuyện của nó',
+  '🥐 Buy us a croissant':'🍜 Mời chúng tôi một bát phở',
+  'Summer 2026, in the middle of a heatwave, at the Versailles maternity ward (Hôpital André Mignot). Two fans running, the windows wide open, and our daughter A. just born.':'Mùa hè 2026, giữa đợt nắng nóng, tại khoa sản Versailles (Hôpital André Mignot). Hai chiếc quạt chạy không ngừng, cửa sổ mở toang, và con gái A. của chúng tôi vừa chào đời.',
+  'It’s 3am. We write everything on the sheet the nurses gave us and in our phone notes, but it soon isn’t enough: which breast last time? How long ago? What colour was the poop?':'3 giờ sáng. Chúng tôi ghi mọi thứ vào tờ giấy các cô y tá đưa và vào ghi chú điện thoại, nhưng chẳng mấy chốc đã không đủ: lần trước bú bên nào? Cách đây bao lâu? Phân màu gì?',
+  'So while Alex was breastfeeding, Taï started writing this app — on his phone. It has been with us every night since.':'Thế là trong lúc Alex cho con bú, Taï bắt đầu viết ứng dụng này — ngay trên điện thoại. Từ đó, nó đồng hành cùng chúng tôi mỗi đêm.',
+  'It’s free, with no ads, and your data stays with you. If it helps you too, you can buy us a croissant 🥐, a bottle of milk 🍼 or a pack of diapers — whatever you like. It helps us keep improving it.':'Ứng dụng miễn phí, không quảng cáo, và dữ liệu là của bạn. Nếu nó cũng giúp được bạn, bạn có thể mời chúng tôi một bát phở 🍜, một bình sữa 🍼 hay một bịch tã — tùy tâm. Nhờ vậy chúng tôi có thể tiếp tục cải thiện nó.',
+  'Hang in there tonight 💛':'Cố lên cho đêm nay nhé 💛',
+  '— Taï & Alex, parents of A.':'— Taï & Alex, bố mẹ của A.',
   'Next side':'Bên tiếp theo','Last diaper':'Tã gần nhất','Next':'Tiếp theo','Due':'Cần cho','Given':'Đã cho',
   'Share this app, already connected':'Chia sẻ ứng dụng, đã kết nối sẵn','Sends a link that sets up the Sheet automatically. ⚠️ It contains your private key — share only with people you trust.':'Gửi một liên kết tự động thiết lập Sheet. ⚠️ Liên kết chứa khóa riêng của bạn — chỉ chia sẻ với người bạn tin tưởng.','Copy setup link':'Sao chép liên kết','Copy display link':'Sao chép liên kết màn hình','Copied ✓':'Đã sao chép ✓','Fullscreen':'Toàn màn hình',
   'Only if this device shows the wrong time (e.g. a Kindle stuck on UTC). Fixed offset — adjust at daylight-saving changes.':'Chỉ khi thiết bị hiển thị sai giờ (vd. Kindle bị kẹt ở UTC). Lệch cố định — chỉnh lại khi đổi giờ mùa.',
@@ -657,6 +894,37 @@ const VI = {
   'Not connected — paste your Google Sheet web-app URL above, then Sync.':'Chưa kết nối — dán URL Google Sheet ở trên, rồi Đồng bộ.',
   'Synced':'Đã đồng bộ','Syncing…':'Đang đồng bộ…','pending':'đang chờ',
   'Sheet synced':'Đã đồng bộ Sheet','sync error':'lỗi đồng bộ',
+  'Getting the latest entries…':'Đang tải các mục mới nhất…',
+  'Up to date':'Đã cập nhật','Offline':'Mất kết nối',
+  'No feed yet':'Chưa có cữ ăn nào',
+  'Start on the left':'Bắt đầu bên trái',
+  'Start on the right':'Bắt đầu bên phải',
+  'or left':'hoặc bên trái',
+  'or right':'hoặc bên phải',
+  'Diaper — one tap':'Tã — chạm một lần',
+  'Hold for details':'Giữ lâu: chi tiết',
+  'Undo':'Hoàn tác',
+  'Undone':'Đã hoàn tác',
+  'Night mode':'Chế độ đêm',
+  'Warm, dim colours at night, like the bedside display.':'Màu ấm, dịu vào ban đêm, giống màn hình đầu giường.',
+  'Automatic, 9pm–7am':'Tự động, 21h–7h',
+  'Baby & family':'Em bé & gia đình',
+  'Sharing between phones':'Chia sẻ giữa các điện thoại',
+  'Reminders & tracking':'Nhắc nhở & theo dõi',
+  'Display':'Hiển thị',
+  'Devices':'Thiết bị',
+  'Data & about':'Dữ liệu & giới thiệu',
+  'Not connected':'Chưa kết nối',
+  'Connected':'Đã kết nối',
+  'Help & links':'Trợ giúp & liên kết',
+  'Step-by-step guide':'Hướng dẫn từng bước',
+  'Website':'Trang web',
+  'Share the app with a friend':'Chia sẻ ứng dụng với bạn bè',
+  'Baby Care Tracker: the baby log made by parents, for parents. Free, no ads, no account.':'Baby Care Tracker: sổ theo dõi em bé do bố mẹ làm, cho bố mẹ. Miễn phí, không quảng cáo, không cần tài khoản.',
+  'Link copied ✓':'Đã sao chép liên kết ✓',
+  'Sync failed':'Đồng bộ thất bại',
+  'Retry':'Thử lại',
+  'Offline — the other phone’s latest entries may be missing':'Mất kết nối — có thể thiếu các mục mới nhất từ điện thoại kia',
   'How to set this up (5 min)':'Cách thiết lập (5 phút)',
   'Create a new Google Sheet.':'Tạo một Google Sheet mới.',
   'In it: <b>Extensions → Apps Script</b>.':'Trong đó: <b>Extensions → Apps Script</b>.',
@@ -958,7 +1226,7 @@ function fetchWeather(){
 }
 
 /* ------------------------------------------------------------------ state --- */
-const state = { tab:'home', filter:'all', sheet:null /* {type, editing, initial, draft} */ };
+const state = { tab:'home', filter:'all', sheet:null /* {type, editing, initial, draft} */, setSec:null /* open Settings section */ };
 
 /* --------------------------------------------------------------- rendering -- */
 const app = document.getElementById('app');
@@ -1028,7 +1296,8 @@ function bfCardHtml(){
         <button class="btn" style="background:var(--pink-l);color:var(--pink-ink)" data-act="bf-pause">${bf.paused?(K?'':'▶ ')+t('Resume'):(K?'':'⏸ ')+t('Pause')}</button>
         <button class="btn" style="background:var(--pink-l);color:var(--pink-ink)" data-act="bf-switch">${K?'':'⇄ '}${t('Switch')}</button>
       </div>
-      <button class="btn btn-block" style="background:var(--pink);color:#fff;margin-top:8px" data-act="bf-stop">${K?'':'■ '}${t('Stop')}</button>`;
+      <button class="btn btn-block" style="background:var(--pink);color:#fff;margin-top:8px" data-act="bf-stop">${K?'':'■ '}${t('Stop')}</button>
+      ${storyNudgeDue(bf)?storyNudgeHtml():''}`;
   }
   // On the Kindle home, show how long since the baby last ate (start time of the
   // most recent breast/bottle feed) right above the Start L/R buttons.
@@ -1047,6 +1316,110 @@ function bfCardHtml(){
 }
 // Kindle home: focused on feeding, diaper and vitamin D — logging + recent
 // history only, no weather/sleep/stats/analysis.
+// Happy moments that open "Our story" from a Home card — each shown once, only in
+// its window (back to birth weight, 1 month, 100 days, 1 year), in the daytime
+// (8–21h), never within 48 h of a fever/stool alert, and never on Kindle/display
+// or once the support link has been opened.
+function careCounts(){
+  let feeds=0, diapers=0;
+  events.forEach(e=>{ if(e.type==='breastfeed'||e.type==='bottle') feeds++; else if(e.type==='diaper') diapers++; });
+  return {feeds, diapers};
+}
+// Birth weight = the first weight logged within 3 days of birth; "back" when a
+// later weight logged in the last 3 days (and before 45 days old) reaches it.
+function birthWeightBack(){
+  if(settings.babyDob==null) return false;
+  const w=events.filter(e=>e.type==='growth'&&e.data&&e.data.weightKg!=null).sort((a,b)=>a.at-b.at);
+  if(w.length<2 || w[0].at>settings.babyDob+3*DAY) return false;
+  const birth=+w[0].data.weightKg, now=Date.now();
+  const back=w.slice(1).find(e=>+e.data.weightKg>=birth);
+  return !!back && back.at>now-3*DAY && back.at<settings.babyDob+45*DAY;
+}
+function noRecentAlert(){ const now=Date.now(); return !events.some(e=>e.at>now-2*DAY && eventConcerning(e)); }
+function storyOccasion(){
+  if(!SUPPORT_URL || kindleOn() || DISPLAY || settings.supportOpened) return null;
+  const h=tzShift(Date.now()).getHours();
+  if(h<8 || h>=21 || !noRecentAlert()) return null;
+  const done=loadJSON(LS.story, {}).done||[], d=ageInDays();
+  const due=[['weight',birthWeightBack()], ['month',d!=null&&d>=30&&d<45], ['days100',d!=null&&d>=100&&d<110], ['year',d!=null&&d>=365&&d<380]];
+  for(const [k,ok] of due) if(ok && done.indexOf(k)<0) return k;
+  return null;
+}
+function storyDone(k){ const st=loadJSON(LS.story, {}); st.done=(st.done||[]).concat(k); saveJSON(LS.story, st); }
+function occasionCardHtml(){
+  const k=storyOccasion(); if(!k) return '';
+  const c=careCounts(), n=(k==='days100'||k==='year')&&c.feeds>=100 ? '_n' : '';
+  return `<div class="card pad">
+      <div class="between" style="align-items:flex-start;gap:8px">
+        <div style="font-weight:700">${t('occ_'+k+n,{name:esc(settings.babyName),feeds:c.feeds,diapers:c.diapers})}</div>
+        <button class="x" data-act="occ-hide" data-occ="${k}" title="${t('Hide')}" style="flex:0 0 auto">✕</button>
+      </div>
+      <button data-act="story-open" data-occ="${k}" style="display:block;width:100%;margin-top:8px;border:none;background:none;padding:2px 0;text-align:left;font:inherit;font-size:.78rem;line-height:1.35;color:var(--muted);cursor:pointer">💛 ${t('Enjoying the app? Read the story')} <u>›</u></button>
+    </div>`;
+}
+// "Our story" link shown under the running breastfeed timer: the parent is
+// holding the baby with a free hand. It appears once the current side has run
+// half of this baby's usual (median) time per side — settled mid-feed, not
+// while latching or switching. At most one feed per week, never on
+// Kindle/display, never within 48 h of a fever/stool alert, and gone for good
+// once dismissed or the support link was opened.
+const STORY_WEEK = 7*DAY;
+// Median seconds on one side over the last 14 days (sides ≥ 1 min only, last
+// 30 sides); 10 min until there are at least 4 to go on.
+function medianSideSec(){
+  const now=Date.now(), xs=[];
+  events.filter(e=>e.type==='breastfeed' && e.at>now-14*DAY).sort((a,b)=>b.at-a.at).forEach(e=>{
+    const s=bfSecOf(e); if(s.l>=60) xs.push(s.l); if(s.r>=60) xs.push(s.r);
+  });
+  const v=xs.slice(0,30).sort((a,b)=>a-b);
+  if(v.length<4) return 600;
+  const m=v.length>>1;
+  return v.length%2 ? v[m] : (v[m-1]+v[m])/2;
+}
+function storyNudgeDue(bf){
+  if(!SUPPORT_URL || kindleOn() || DISPLAY || settings.storyHidden || settings.supportOpened) return false;
+  const now=Date.now();
+  if(events.some(e=>e.at>now-2*DAY && eventConcerning(e))) return false;
+  const seen=loadJSON(LS.story, {});
+  if(seen.feed===bf.startedAt) return true;            // keep it for the rest of the feed
+  if(now-(seen.at||0) < STORY_WEEK) return false;
+  const side=bf.currentSide==='right'?'rightSec':'leftSec';
+  const live=(bf[side]||0)+(bf.paused?0:Math.max(0,(now-(bf.lastSwitchAt||now))/1000));
+  if(live < medianSideSec()/2) return false;
+  seen.at=now; seen.feed=bf.startedAt; saveJSON(LS.story, seen);   // first time in this feed
+  return true;
+}
+function storyNudgeHtml(){
+  return `<div style="display:flex;gap:4px;margin-top:10px;align-items:flex-start">
+      <button data-act="story-open" data-occ="feed" style="flex:1;border:none;background:none;padding:2px 0;text-align:left;font:inherit;font-size:.72rem;line-height:1.35;color:var(--muted);cursor:pointer">💛 ${t('Enjoying the app? Read the story')} <u>›</u></button>
+      <button data-act="story-hide" title="${t('Hide')}" style="flex:0 0 auto;border:none;background:none;padding:2px 4px;font-size:.72rem;color:var(--muted);cursor:pointer">✕</button>
+    </div>`;
+}
+// "Our story" paragraphs (English text = i18n key; FR/VI in the dictionaries).
+const STORY = [
+  'Summer 2026, in the middle of a heatwave, at the Versailles maternity ward (Hôpital André Mignot). Two fans running, the windows wide open, and our daughter A. just born.',
+  'It’s 3am. We write everything on the sheet the nurses gave us and in our phone notes, but it soon isn’t enough: which breast last time? How long ago? What colour was the poop?',
+  'So while Alex was breastfeeding, Taï started writing this app — on his phone. It has been with us every night since.',
+  'It’s free, with no ads, and your data stays with you. If it helps you too, you can buy us a croissant 🥐, a bottle of milk 🍼 or a pack of diapers — whatever you like. It helps us keep improving it.',
+];
+const STORY_SIGN = '— Taï & Alex, parents of A.';
+// The story opens with a line tied to how the reader got here, and closes to match.
+function storySheetHtml(occ){
+  const name=esc(settings.babyName), h=tzShift(Date.now()).getHours();
+  const close = occ==='feed' ? t(h<8||h>=21 ? 'Hang in there tonight 💛' : 'Enjoy the feed 💛')
+              : occ==='weight' ? t('Well done! 💛')
+              : occ==='month' ? t('sclose_month',{name:name})
+              : occ==='days100' ? t('Here’s to the first 100 days 💛')
+              : occ==='year' ? t('sclose_year',{name:name})
+              : t('Thank you for being here 💛');
+  const para=(txt,last,bold)=>`<p class="small" style="line-height:1.55;margin:0 0 ${last?16:10}px${bold?';font-weight:600':''}">${txt}</p>`;
+  return `<div class="scrim" data-act="close"></div><div class="sheet" role="dialog">
+    <div class="head"><h2>💛 ${t('Our story')}</h2><button class="x" data-act="close">✕</button></div>
+    ${STORY.map(k=>para(t(k))).join('')}
+    ${para(close,false,true)}${para(t(STORY_SIGN),true,true)}
+    ${SUPPORT_URL?`<button class="btn btn-primary btn-block" data-act="support-open">${t('🥐 Buy us a croissant')}</button>`:''}
+  </div>`;
+}
 function viewHomeKindle(){
   const list=todays();
   const lastFeed=lastOfType('breastfeed');
@@ -1107,7 +1480,6 @@ function viewHome(){
   const now=Date.now();
   const target=expectedWet();
 
-  const bfCard=bfCardHtml();
   const slCard = sl
     ? `<button class="btn btn-block" data-act="sleep-stop" style="background:var(--indigo);color:#fff;margin-top:8px;flex-direction:column;padding:12px"><span class="tabular" style="font-weight:800;font-size:1.05rem">${fmtDur((now-sl.startedAt)/1000)}</span><span class="tiny" style="opacity:.9">${t('tap to stop')}</span></button>`
     : `<button class="btn btn-block" data-act="sleep-start" style="background:var(--indigo-l);color:var(--indigo-ink);margin-top:8px;padding:14px">😴 ${t('Start sleep')}</button>`;
@@ -1129,6 +1501,14 @@ function viewHome(){
       <button class="btn" style="background:var(--brand);color:#fff;padding:7px 14px;flex:0 0 auto" data-act="log-vitd">${t('Log it')}</button>
     </div>`:''}
 
+    ${occasionCardHtml()}
+
+    ${feedHeroHtml(feedGapBanner)}
+
+    ${diaperQuickHtml()}
+
+    ${settings.showSleep!==false?`<div class="card pad-s"><div class="label" style="margin:0">${t('Sleep')}</div>${slCard}</div>`:''}
+
     <div class="card pad">
       <div class="between">
         <div><div class="label" style="margin:0">${t('Outside')}</div><div class="small muted">${esc(settings.locationLabel)}</div></div>
@@ -1138,10 +1518,7 @@ function viewHome(){
       ${weatherCache?`<div class="banner info" style="margin-top:8px">${(()=>{const o=outfitAdvice(weatherCache.t);return o.e+' '+t('Going out')+' : '+t(o.key);})()}</div>`:''}
     </div>
 
-    ${settings.showSleep!==false?`<div class="grid g2">
-      <div class="card pad-s"><div class="label" style="margin:0">${t('Breastfeeding')}</div>${bfCard}</div>
-      <div class="card pad-s"><div class="label" style="margin:0">${t('Sleep')}</div>${slCard}</div>
-    </div>`:`<div class="card pad-s"><div class="label" style="margin:0">${t('Breastfeeding')}</div>${bfCard}</div>`}
+
 
     <div>
       <div class="section-title">${t('Quick log')}</div>
@@ -1159,8 +1536,6 @@ function viewHome(){
         ${settings.showSleep!==false?`<div class="card pad-s stat"><div class="label" style="margin:0">${t('Sleep')}</div><div class="v">${fmtDur(s.sleepSec)}</div></div>`:''}
         <div class="card pad-s stat"><div class="label" style="margin:0">${t('Breast time')}</div><div class="v">${fmtDur(s.bfSec)}</div>${s.bfCount?`<div class="tiny muted">${s.bfCount} × · ${t('avg')} ${fmtDur(s.bfSec/s.bfCount)}</div>`:''}</div>
       </div>
-      ${feedGapBanner}
-      ${lastFeed?`<div class="banner pink" style="margin-top:12px">${t('nextFeed',{side:'<b>'+tl(sug==='left'?'Left':'Right')+'</b>',last:tl(lastSide==='left'?'Left':'Right')})}</div>`:''}
     </div>
 
     <div>
@@ -1170,7 +1545,68 @@ function viewHome(){
           list.slice().sort((a,b)=>b.at-a.at).slice(0,6).map(eventRow).join('')}
       </div>
     </div>
+
+    <div class="center" style="padding:6px 0 4px">
+      <button class="btn btn-ghost" data-act="share-app" style="font-size:.9rem">💌 ${t('Share the app with a friend')}</button>
+    </div>
   </div>`;
+}
+// The feed card at the top of Home: time since the last feed (breast or bottle),
+// the breast to offer, and one big button to start it. Becomes the live timer
+// while a feed is running.
+function feedHeroHtml(gapBanner){
+  if(getTimer('breastfeed')) return `<div class="card pad hero-feed"><div class="label" style="margin:0">${t('Breastfeeding')}</div>${bfCardHtml()}</div>`;
+  const now=Date.now();
+  const lastBf=lastOfType('breastfeed'), sug=nextSide(lastBf?lastBf.data.side:null), other=sug==='left'?'right':'left';
+  const last=events.filter(e=>e.type==='breastfeed'||e.type==='bottle').sort((a,b)=>b.at-a.at)[0];
+  const L=t('Start L').slice(-1), R=t('Start R').slice(-1);
+  let big='', meta=t('No feed yet');
+  if(last){
+    const mins=Math.max(0,Math.floor((now-last.at)/60000));
+    big = mins<60 ? t('sinceM',{m:mins}) : t('sinceH',{h:Math.floor(mins/60),m:String(mins%60).padStart(2,'0')});
+    if(last.type==='breastfeed'){ const b=bfSecOf(last); meta=clock(last.at)+' · '+L+' '+fmtDur(b.l)+' · '+R+' '+fmtDur(b.r); }
+    else meta=clock(last.at)+' · 🍼 '+((last.data&&last.data.volumeMl)||0)+' ml';
+  }
+  return `<div class="card pad hero-feed${gapBanner?' late':''}">
+    <div class="hf-top">
+      <div class="hf-since"><div class="label" style="margin:0">${t('Since last feed')}</div>
+        ${big?`<div class="hf-big">${big}</div><div class="small muted">${meta}</div>`:`<div class="hf-none">${meta}</div>`}</div>
+      <div class="hf-next"><div class="label" style="margin:0">${t('Next side')}</div>
+        <div class="hf-sides"><span class="hf-sd ${sug==='left'?'on':''}">${L}</span><span class="hf-sd ${sug==='right'?'on':''}">${R}</span></div></div>
+    </div>
+    ${gapBanner||''}
+    <button class="btn btn-block hf-go" data-act="bf-start" data-side="${sug}">▶ ${t(sug==='left'?'Start on the left':'Start on the right')}</button>
+    <button class="hf-alt" data-act="bf-start" data-side="${other}">${t(other==='left'?'or left':'or right')}</button>
+  </div>`;
+}
+// One-tap diapers: a tap logs it (amount "average") with an Undo toast; a long
+// press opens the full form (colour, texture…).
+function diaperQuickHtml(){
+  return `<div class="card pad-s">
+    <div class="between"><div class="label" style="margin:0">🧷 ${t('Diaper — one tap')}</div><div class="tiny muted">${t('Hold for details')}</div></div>
+    <div class="dq-row">
+      <button class="dq-b" data-qd="pee">💧<span>${t('Pee')}</span></button>
+      <button class="dq-b" data-qd="poop">💩<span>${t('Poop')}</span></button>
+      <button class="dq-b" data-qd="both">💧💩<span>${t('Both')}</span></button>
+    </div>
+  </div>`;
+}
+function quickDiaper(kind){
+  const e=addEvent({type:'diaper', at:Date.now(), caregiver:defaultCaregiver('diaper'), data:Object.assign(defaultData('diaper'),{kind:kind, amount:'average'})});
+  try{ if(navigator.vibrate) navigator.vibrate(15); }catch(x){}
+  render();
+  const label=t(kind==='pee'?'Pee':kind==='poop'?'Poop':'Both').toLowerCase();
+  showToast(t('diaperLogged',{kind:label}), t('Undo'), ()=>{ deleteEvent(e.id); render(); showToast(t('Undone')); });
+}
+let toastTimer=null;
+function showToast(msg, actLabel, onAct){
+  let el=document.getElementById('toast');
+  if(!el){ el=document.createElement('div'); el.id='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
+  setHTML(el, '<span>'+msg+'</span>'+(actLabel?'<button type="button">'+actLabel+'</button>':''));
+  el.className='on';
+  const b=el.querySelector('button');
+  if(b) b.onclick=()=>{ clearTimeout(toastTimer); el.className=''; if(onAct) onAct(); };
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>{ el.className=''; }, actLabel?6000:2000);
 }
 function eventRow(e){
   const m=META[e.type]; const warn=eventConcerning(e);
@@ -1202,7 +1638,7 @@ function heroDur(sec){
   const h=Math.floor(m/60), mm=m%60;
   return `<span class="n">${h}</span><span class="u">h</span><span class="n">${pad(mm)}</span><span class="u">m</span>`;
 }
-function ageShort(days){ if(days==null) return ''; return days<7 ? days+'d' : Math.floor(days/7)+'w'; }
+function ageShort(days){ if(days==null) return ''; return days<7 ? t('ageShort_d',{n:days}) : t('ageShort_w',{n:Math.floor(days/7)}); }
 function viewDisplay(){
   const now=Date.now();
   const list=todays();
@@ -1358,28 +1794,33 @@ function viewTrends(){
 }
 
 /* ---- SETTINGS ---- */
-function viewSettings(){
-  return `<div class="wrap grid" style="gap:16px">
-    <h1>${t('Settings')}</h1>
-    <div class="card pad">
-      <div class="between"><h2>${t('Language')}</h2>
-        <div class="chips"><button class="chip ${settings.lang==='en'?'on':''}" data-lang="en">English</button><button class="chip ${settings.lang==='fr'?'on':''}" data-lang="fr">Français</button><button class="chip ${settings.lang==='vi'?'on':''}" data-lang="vi">Tiếng Việt</button></div>
-      </div>
-    </div>
-    <div class="card pad">
-      <div class="between"><h2>${t('Appearance')}</h2>
-        <div class="chips">
-          <button class="chip ${settings.theme==='system'?'on':''}" data-themeset="system">${t('Auto')}</button>
-          <button class="chip ${settings.theme==='light'?'on':''}" data-themeset="light">☀️ ${t('Light')}</button>
-          <button class="chip ${settings.theme==='dark'?'on':''}" data-themeset="dark">🌙 ${t('Dark')}</button>
-        </div>
-      </div>
-    </div>
+// Settings: a short menu of sections, each opening its own page (‹ back).
+const SET_SECTIONS=[['baby','👶','Baby & family'],['sync','🔄','Sharing between phones'],['care','🔔','Reminders & tracking'],['display','🎨','Display'],['devices','📱','Devices'],['data','💾','Data & about']];
+function setSummary(id){
+  const onOff=v=>v?t('On'):t('Off');
+  const col=settings.lang==='fr'?' : ':': ';   // French puts a space before ':'
+  if(id==='baby'){ const d=ageInDays(); return esc(settings.babyName)+(d!=null?' · '+t(d===1?'day_one':'day_other',{n:d}):'')+' · '+settings.caregivers.map(esc).join(', '); }
+  if(id==='sync') return !syncReady() ? t('Not connected') : syncState.error ? '⚠ '+t('sync error') : '✓ '+t('Connected');
+  if(id==='care') return (settings.vitDEnabled ? t('setVitD',{time:settings.vitDTime||'07:00'}) : t('Vitamin D reminder')+col+t('Off'))+(settings.feedGapEnabled?' · '+t('Long-gap nudge'):'');
+  if(id==='display') return ({en:'English',fr:'Français',vi:'Tiếng Việt'}[settings.lang]||'')+' · '+t(settings.theme==='light'?'Light':settings.theme==='dark'?'Dark':'Auto')+' · '+esc(settings.locationLabel||'');
+  if(id==='devices') return t('E-reader mode')+col+onOff(settings.kindle)+(settings.tzOffset!=null?' · '+t('Time zone'):'');
+  if(id==='data') return t('Backup & share')+' · '+t('Our story');
+  return '';
+}
+function settingsSection(id){
+  if(id==='baby') return `
     <div class="card pad">
       <h2 style="margin-bottom:12px">${t('Baby')}</h2>
       <div class="field"><label class="label">${t('Name')}</label><input data-set="babyName" value="${esc(settings.babyName)}"></div>
       <div class="field"><label class="label">${t('Date of birth')}</label><input type="datetime-local" data-set="babyDob" value="${settings.babyDob?toLocalInput(settings.babyDob):''}"><div class="tiny muted" style="margin-top:4px">${t('Used for age-based fever alerts and diaper targets.')}</div></div>
     </div>
+    <div class="card pad">
+      <h2 style="margin-bottom:12px">${t('Caregivers')}</h2>
+      <div class="chips" style="margin-bottom:12px">${settings.caregivers.map(c=>`<span class="chip">${esc(c)}${settings.caregivers.length>1?` <button data-rm-care="${esc(c)}" style="border:none;background:none;color:#94a3b8;padding:0 0 0 2px">✕</button>`:''}</span>`).join('')}</div>
+      <div class="row"><input id="newCare" placeholder="${t('Add caregiver…')}"><button class="btn btn-ghost" data-act="add-care">${t('Add')}</button></div>
+    </div>
+`;
+  if(id==='sync') return `
     <div class="card pad">
       <h2>${t('Cloud sync (Google Sheet)')}</h2>
       <div class="tiny muted" style="margin:4px 0 12px">${t('Save the log to a shared Google Sheet so you and your wife see the same data on both phones. The app still works offline and syncs when online.')}</div>
@@ -1408,6 +1849,16 @@ function viewSettings(){
         </ol>
       </details>
     </div>
+`;
+  if(id==='care') return `
+    <div class="card pad">
+      <h2 style="margin-bottom:4px">${t('Reminders')}</h2>
+      <div class="between" style="margin-bottom:${settings.vitDEnabled?'12px':'0'}">
+        <span class="small">💊 ${t('Vitamin D reminder')}</span>
+        <button class="chip ${settings.vitDEnabled?'on':''}" data-act="toggle-vitd">${settings.vitDEnabled?t('On'):t('Off')}</button>
+      </div>
+      ${settings.vitDEnabled?`<div class="field" style="margin:0"><label class="label">${t('From')}</label><input type="time" data-set="vitDTime" value="${settings.vitDTime||'07:00'}"></div>`:''}
+    </div>
     <div class="card pad">
       <h2 style="margin-bottom:4px">${t('Feeding')}</h2>
       <div class="tiny muted" style="margin-bottom:12px">${t('Feeding is on demand. Optionally show a gentle nudge only when an unusually long gap passes — a safety floor, not a schedule.')}</div>
@@ -1421,14 +1872,6 @@ function viewSettings(){
       </div><div class="tiny muted" style="margin-top:8px">${t('Night counted as 10pm–7am. Typical guides: ~3h day, ~5h night in the early weeks.')}</div>`:''}
     </div>
     <div class="card pad">
-      <h2 style="margin-bottom:4px">${t('Reminders')}</h2>
-      <div class="between" style="margin-bottom:${settings.vitDEnabled?'12px':'0'}">
-        <span class="small">💊 ${t('Vitamin D reminder')}</span>
-        <button class="chip ${settings.vitDEnabled?'on':''}" data-act="toggle-vitd">${settings.vitDEnabled?t('On'):t('Off')}</button>
-      </div>
-      ${settings.vitDEnabled?`<div class="field" style="margin:0"><label class="label">${t('From')}</label><input type="time" data-set="vitDTime" value="${settings.vitDTime||'07:00'}"></div>`:''}
-    </div>
-    <div class="card pad">
       <h2 style="margin-bottom:4px">${t('Tracking')}</h2>
       <div class="tiny muted" style="margin-bottom:12px">${t('Hide features you don’t use.')}</div>
       <div class="between">
@@ -1436,6 +1879,36 @@ function viewSettings(){
         <button class="chip ${settings.showSleep!==false?'on':''}" data-act="toggle-sleep">${settings.showSleep!==false?t('On'):t('Off')}</button>
       </div>
     </div>
+`;
+  if(id==='display') return `
+    <div class="card pad">
+      <h2 style="margin-bottom:4px">🌙 ${t('Night mode')}</h2>
+      <div class="tiny muted" style="margin-bottom:12px">${t('Warm, dim colours at night, like the bedside display.')}</div>
+      <div class="between"><span class="small">${t('Automatic, 9pm–7am')}</span>
+        <button class="chip ${settings.nightAuto!==false?'on':''}" data-act="toggle-night">${settings.nightAuto!==false?t('On'):t('Off')}</button></div>
+    </div>
+    <div class="card pad">
+      <div class="between"><h2>${t('Language')}</h2>
+        <div class="chips"><button class="chip ${settings.lang==='en'?'on':''}" data-lang="en">English</button><button class="chip ${settings.lang==='fr'?'on':''}" data-lang="fr">Français</button><button class="chip ${settings.lang==='vi'?'on':''}" data-lang="vi">Tiếng Việt</button></div>
+      </div>
+    </div>
+    <div class="card pad">
+      <div class="between"><h2>${t('Appearance')}</h2>
+        <div class="chips">
+          <button class="chip ${settings.theme==='system'?'on':''}" data-themeset="system">${t('Auto')}</button>
+          <button class="chip ${settings.theme==='light'?'on':''}" data-themeset="light">☀️ ${t('Light')}</button>
+          <button class="chip ${settings.theme==='dark'?'on':''}" data-themeset="dark">🌙 ${t('Dark')}</button>
+        </div>
+      </div>
+    </div>
+    <div class="card pad">
+      <h2 style="margin-bottom:12px">${t('Location & units')}</h2>
+      <div class="field"><label class="label">${t('Location label')}</label><input data-set="locationLabel" value="${esc(settings.locationLabel)}"></div>
+      <div class="grid g2"><div class="field"><label class="label">Latitude</label><input type="number" step="0.0001" data-set="lat" value="${settings.lat}"></div><div class="field"><label class="label">Longitude</label><input type="number" step="0.0001" data-set="lon" value="${settings.lon}"></div></div>
+      <div class="field"><label class="label">${t('Temperature unit')}</label><div class="chips"><button class="chip ${settings.tempUnit==='C'?'on':''}" data-unit="C">°C</button><button class="chip ${settings.tempUnit==='F'?'on':''}" data-unit="F">°F</button></div></div>
+    </div>
+`;
+  if(id==='devices') return `
     <div class="card pad">
       <h2 style="margin-bottom:4px">${t('E-reader mode')}</h2>
       <div class="tiny muted" style="margin-bottom:12px">${t('Black-and-white, no animations — for Kindle & e-ink screens.')}</div>
@@ -1445,6 +1918,11 @@ function viewSettings(){
       </div>
     </div>
     <div class="card pad">
+      <h2 style="margin-bottom:4px">${t('Always-on display')}</h2>
+      <div class="tiny muted" style="margin-bottom:12px">${t('A read-only breastfeeding dashboard for an always-on phone in landscape (black screen): time since last feed and next side. Bookmark the page it opens.')}</div>
+      <a class="btn btn-ghost btn-block" href="?display=1">${t('Open display')} →</a>
+    </div>
+    <div class="card pad">
       <h2 style="margin-bottom:4px">${t('Time zone')}</h2>
       <div class="tiny muted" style="margin-bottom:12px">${t('Only if this device shows the wrong time (e.g. a Kindle stuck on UTC). Fixed offset — adjust at daylight-saving changes.')}</div>
       <div class="chips">
@@ -1452,22 +1930,8 @@ function viewSettings(){
       </div>
       <div class="tiny muted" style="margin-top:10px">${t('Now showing')}: <b>${clock(Date.now())}</b></div>
     </div>
-    <div class="card pad">
-      <h2 style="margin-bottom:4px">${t('Always-on display')}</h2>
-      <div class="tiny muted" style="margin-bottom:12px">${t('A read-only breastfeeding dashboard for an always-on phone in landscape (black screen): time since last feed and next side. Bookmark the page it opens.')}</div>
-      <a class="btn btn-ghost btn-block" href="?display=1">${t('Open display')} →</a>
-    </div>
-    <div class="card pad">
-      <h2 style="margin-bottom:12px">${t('Caregivers')}</h2>
-      <div class="chips" style="margin-bottom:12px">${settings.caregivers.map(c=>`<span class="chip">${esc(c)}${settings.caregivers.length>1?` <button data-rm-care="${esc(c)}" style="border:none;background:none;color:#94a3b8;padding:0 0 0 2px">✕</button>`:''}</span>`).join('')}</div>
-      <div class="row"><input id="newCare" placeholder="${t('Add caregiver…')}"><button class="btn btn-ghost" data-act="add-care">${t('Add')}</button></div>
-    </div>
-    <div class="card pad">
-      <h2 style="margin-bottom:12px">${t('Location & units')}</h2>
-      <div class="field"><label class="label">${t('Location label')}</label><input data-set="locationLabel" value="${esc(settings.locationLabel)}"></div>
-      <div class="grid g2"><div class="field"><label class="label">Latitude</label><input type="number" step="0.0001" data-set="lat" value="${settings.lat}"></div><div class="field"><label class="label">Longitude</label><input type="number" step="0.0001" data-set="lon" value="${settings.lon}"></div></div>
-      <div class="field"><label class="label">${t('Temperature unit')}</label><div class="chips"><button class="chip ${settings.tempUnit==='C'?'on':''}" data-unit="C">°C</button><button class="chip ${settings.tempUnit==='F'?'on':''}" data-unit="F">°F</button></div></div>
-    </div>
+`;
+  if(id==='data') return `
     <div class="card pad">
       <h2>${t('Backup & share')}</h2>
       <div class="tiny muted" style="margin:4px 0 12px">${t("Export a CSV for your pediatrician, or a JSON backup to move data to the other parent's phone (imports are de-duplicated).")}</div>
@@ -1478,6 +1942,33 @@ function viewSettings(){
       </div>
       <div id="ioMsg" class="small" style="color:var(--brand-d);margin-top:10px"></div>
     </div>
+    <div class="card pad">
+      <h2 style="margin-bottom:4px">💛 ${t('Our story')}</h2>
+      <div class="tiny muted" style="margin-bottom:12px">${t('Free, no ads, no tracking. If it helps your family, you can pay what you want.')}</div>
+      <button class="btn btn-ghost btn-block" data-act="story-open" data-occ="about">${t('Read our story')}</button>
+      ${SUPPORT_URL?`<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="support-link">${t('🥐 Buy us a croissant')}</button>`:''}
+    </div>
+    <div class="card pad">
+      <h2 style="margin-bottom:12px">${t('Help & links')}</h2>
+      <div class="grid" style="gap:8px">
+        <a class="btn btn-ghost btn-block" href="guide.html">📖 ${t('Step-by-step guide')}</a>
+        <a class="btn btn-ghost btn-block" href="about.html">🌐 ${t('Website')}</a>
+        <button class="btn btn-ghost btn-block" data-act="share-app">💌 ${t('Share the app with a friend')}</button>
+      </div>
+    </div>
+    <div class="center tiny muted" style="padding:0 8px">${t('Baby Care Tracker · stored privately in this browser. Guidance is general and not a substitute for medical advice.')}</div>
+    <div class="center tiny muted">v${APP_VERSION}</div>`;
+  return '';
+}
+function viewSettings(){
+  const sec=SET_SECTIONS.find(x=>x[0]===state.setSec);
+  if(sec) return `<div class="wrap grid" style="gap:16px">
+    <div><button class="setback" data-act="set-back">‹ ${t('Settings')}</button><h1 style="margin-top:4px">${sec[1]} ${t(sec[2])}</h1></div>
+    ${settingsSection(sec[0])}
+  </div>`;
+  return `<div class="wrap grid" style="gap:16px">
+    <h1>${t('Settings')}</h1>
+    <div class="card setlist">${SET_SECTIONS.map(([id,ic,l])=>`<button class="setrow" data-act="set-open" data-sec="${id}"><span class="ic">${ic}</span><span class="mid"><span class="ttl">${t(l)}</span><span class="sub">${setSummary(id)}</span></span><span class="chev">›</span></button>`).join('')}</div>
     <div class="center tiny muted" style="padding:0 8px">${t('Baby Care Tracker · stored privately in this browser. Guidance is general and not a substitute for medical advice.')}</div>
   </div>`;
 }
@@ -1518,6 +2009,7 @@ function renderSheet(){
   const savedScroll=prev?prev.scrollTop:0;
   const isReRender=!!prev;
   if(!s){ sheetRoot.innerHTML=''; return; }
+  if(s.type==='story'){ setHTML(sheetRoot, storySheetHtml(s.occ)); return; }
   const m=META[s.type];
   const info=infoText(s.type);
   setHTML(sheetRoot, `<div class="scrim"></div><div class="sheet" role="dialog">
@@ -1656,7 +2148,7 @@ document.addEventListener('click', (ev)=>{
     return;
   }
 
-  if(el.dataset.tab){ state.tab=el.dataset.tab; render(); if(el.dataset.tab==='home' && !weatherCache) fetchWeather(); return; }
+  if(el.dataset.tab){ state.tab=el.dataset.tab; state.setSec=null; render(); if(el.dataset.tab==='home' && !weatherCache) fetchWeather(); return; }
   if(el.dataset.log){ openSheet(el.dataset.log,null,null); return; }
   if(el.dataset.edit){ const e=findEvent(el.dataset.edit); if(e) openSheet(null,e,null); return; }
   if(el.dataset.filter){ state.filter=el.dataset.filter; render(); return; }
@@ -1704,15 +2196,38 @@ document.addEventListener('click', (ev)=>{
     else { const okc=copyText(url); if(okc){ el.textContent=t('Copied ✓'); setTimeout(()=>{ if(el&&el.dataset.act===act) el.textContent=t(act==='share-display'?'Copy display link':'Copy setup link'); },1500); } }
     return;
   }
+  if(act==='set-open'){ state.setSec=el.dataset.sec; render(); window.scrollTo(0,0); return; }
+  if(act==='set-back'){ state.setSec=null; render(); window.scrollTo(0,0); return; }
+  if(act==='share-app'){
+    // Shares the public website only — never the private sync link.
+    const txt=t('Baby Care Tracker: the baby log made by parents, for parents. Free, no ads, no account.');
+    if(navigator.share){ navigator.share({title:'Baby Care Tracker', text:txt, url:SITE_URL}).catch(()=>{}); return; }
+    if(copyText(txt+' '+SITE_URL)){ const lbl=el.innerHTML; el.textContent=t('Link copied ✓'); setTimeout(()=>{ if(el.isConnected) el.innerHTML=lbl; },1800); }
+    return;
+  }
   if(act==='pick-link'){ el.focus(); el.select&&el.select(); copyText(el.value); return; }
   if(act==='fs'){ toggleFs(); return; }
   if(act==='toggle-feedgap') return saveSettings({ feedGapEnabled: !settings.feedGapEnabled });
   if(act==='toggle-sleep') return saveSettings({ showSleep: settings.showSleep===false });
+  if(act==='toggle-night') return saveSettings({ nightAuto: settings.nightAuto===false });
   if(act==='toggle-kindle') return saveSettings({ kindle: !settings.kindle });
   if(act==='set-tz'){ const v=el.dataset.tz; return saveSettings({ tzOffset: v===''?null:parseInt(v,10) }); }
   if(act==='toggle-vitd') return saveSettings({ vitDEnabled: !settings.vitDEnabled });
+  if(act==='support-open'){ try{ window.open(SUPPORT_URL,'_blank','noopener'); }catch(e){} state.sheet=null; return saveSettings({ supportOpened:true }); }
+  if(act==='story-open'){ const o=el.dataset.occ||'about'; if(o!=='feed'&&o!=='about') storyDone(o); state.sheet={type:'story',occ:o}; renderSheet(); return; }
+  if(act==='occ-hide'){ storyDone(el.dataset.occ); render(); return; }
+  if(act==='story-hide') return saveSettings({ storyHidden:true });
+  if(act==='support-link'){ try{ window.open(SUPPORT_URL,'_blank','noopener'); }catch(e){} return saveSettings({ supportOpened:true }); }
   if(act==='log-vitd'){ addEvent({type:'medication', at:Date.now(), caregiver:settings.currentCaregiver, data:{name:t('Vitamin D'), dose:'400 IU'}}); render(); return; }
 });
+
+// One-tap diaper buttons: tap = log now, long press = full form.
+let qdTimer=null, qdLong=false;
+document.addEventListener('pointerdown', ev=>{ const b=ev.target.closest('[data-qd]'); if(!b) return; qdLong=false; clearTimeout(qdTimer);
+  qdTimer=setTimeout(()=>{ qdLong=true; try{ if(navigator.vibrate) navigator.vibrate(25); }catch(x){} openSheet('diaper',null,{data:{kind:b.dataset.qd}}); },550); });
+['pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n, ()=>clearTimeout(qdTimer), true));
+document.addEventListener('contextmenu', ev=>{ if(ev.target.closest('[data-qd]')) ev.preventDefault(); });
+document.addEventListener('click', ev=>{ const b=ev.target.closest('[data-qd]'); if(!b) return; if(qdLong){ qdLong=false; return; } quickDiaper(b.dataset.qd); });
 
 // text / number / datetime inputs (no full re-render to preserve focus)
 document.addEventListener('input', (ev)=>{
@@ -1742,6 +2257,8 @@ document.addEventListener('input', (ev)=>{
 
 // live tick for running timers on Home
 setInterval(()=>{ if(kindleOn()||DISPLAY) return; if(state.tab==='home' && !state.sheet && (getTimer('breastfeed')||getTimer('sleep'))) render(); }, 1000);
+// Keep "since last feed" current, and switch night colours on/off on time.
+setInterval(()=>{ applyTheme(); if(!kindleOn() && !DISPLAY && state.tab==='home' && !state.sheet && !getTimer('breastfeed') && !getTimer('sleep')) render(); }, 30000);
 
 // Always-on display: refresh the counters/clock, and pull other devices' entries.
 if(DISPLAY){
@@ -1789,7 +2306,13 @@ fetchWeather();
 checkUpdate();
 if(syncReady()) syncNow();
 // keep two phones fresh + check for a new app version when the tab regains focus
-window.addEventListener('focus', ()=>{ if(syncReady() && !syncState.syncing) syncNow(); checkUpdate(); });
+window.addEventListener('focus', ()=>{ resumeSync(); checkUpdate(); });
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') resumeSync(); });
+window.addEventListener('online', resumeSync);
+window.addEventListener('offline', updateSyncUI);
+// The Kindle doesn't report waking from sleep: check the Sheet every minute (quiet
+// unless the last sync is over 2 min old, e.g. right after waking up).
+setInterval(()=>{ if(kindleOn() && !DISPLAY) resumeSync(); }, 60000);
 </script>
 </body>
 </html>
